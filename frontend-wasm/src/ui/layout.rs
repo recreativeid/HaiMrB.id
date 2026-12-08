@@ -172,31 +172,10 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
 
     format!(
         r##"
-<div style="min-height:100vh;display:flex;flex-direction:column;padding-bottom:62px;">
+<div style="min-height:100vh;display:flex;flex-direction:column;">
   <header class="site-header">
-    <!-- BAND 1: SIGNAL-RED LIVE BREAKING RIBBON -->
-    <div class="breaking-ribbon">
-      <div class="container breaking-ribbon-inner">
-        <a class="breaking-tag" data-nav="/kategori/breaking-news" href="{br_href}">
-          <span><i class="pulse-dot"></i> BREAKING NEWS</span>
-        </a>
-        <div class="ticker-viewport">
-          <div class="ticker-track">{ticker_items}</div>
-        </div>
-        <div class="top-meta-links">
-          <span>{today}</span>
-          <span>|</span>
-          <a data-nav="/profil" href="{profil_href}">Profil</a>
-          <span>|</span>
-          <a data-nav="/redaksi" href="{redaksi_href}">Redaksi</a>
-          <span>|</span>
-          <a data-nav="/indeks" href="{indeks_href}">Indeks</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- BAND 2: 3-ZONE EDITORIAL MASTHEAD -->
-    <div class="masthead">
+    <!-- BAR 1: CLEAN ROYAL-BLUE TOP BAR (JAPAKEHPOST-INSPIRED) -->
+    <div class="masthead masthead-dark">
       <div class="container masthead-inner">
         <a class="brand-lockup" data-nav="/" href="{home_href}">
           <img class="brand-emblem" src="{logo_src}" alt="HAI MR B News" />
@@ -209,25 +188,9 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
           </div>
         </a>
 
-        <div class="masthead-search">
-          <form class="search-box" data-form="header-search">
-            <input type="text" id="hdr-search-q" placeholder="Cari berita daerah, nasional, seni, budaya, ekonomi..." />
-            <select id="hdr-search-cat">{cat_options}</select>
-            <button type="submit">Cari</button>
-          </form>
-          <div class="search-tags">
-            <span>Topik:</span>
-            <button type="button" data-quick-tag="Cirebon">#Cirebon</button>
-            <button type="button" data-quick-tag="Gegesik">#Gegesik</button>
-            <button type="button" data-quick-tag="Seni">#SeniBudaya</button>
-            <button type="button" data-quick-tag="Ekonomi">#Ekonomi</button>
-            <button type="button" data-quick-tag="Pertanian">#Pertanian</button>
-          </div>
-        </div>
-
         <div class="masthead-actions">
           <button type="button" class="btn-bumper" data-action="open-bumper">▶ Bumper Official</button>
-          <button type="button" class="btn-icon-sq btn-mobile-hide" data-action="open-search-modal" title="Cari Berita">🔍</button>
+          <button type="button" class="btn-icon-sq" data-action="open-search-modal" title="Cari Berita">🔍</button>
           <button type="button" class="btn-icon-sq" data-action="toggle-bookmarks" title="Berita Tersimpan">🔖{bm_badge}</button>
           {social_html}
           <button type="button" class="btn-menu-all" data-action="toggle-mega">☰ 30 Kanal</button>
@@ -235,15 +198,10 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
       </div>
     </div>
 
-    <!-- BAND 3: ROYAL BLUE TABULAR BAR + ICE-BLUE SUB-DESK -->
-    <div class="nav-primary-bar">
+    <!-- BAR 2: CLEAN WHITE CATEGORY BAR -->
+    <div class="nav-primary-bar nav-clean-white">
       <div class="container">
         <nav class="nav-scroll" aria-label="Kanal Utama">{tier1_html}</nav>
-      </div>
-    </div>
-    <div class="nav-sub-bar">
-      <div class="container">
-        <nav class="nav-scroll" aria-label="Fitur dan Rubrik">{tier2_html}</nav>
       </div>
     </div>
 
@@ -251,7 +209,22 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
   </header>
 
   <main style="flex:1;">
-    <div class="container" style="padding-top:14px;">{top_ad}</div>
+    <div class="container" style="padding-top:16px;">
+      <div class="breaking-pill-bar">
+        <a class="breaking-tag" data-nav="/kategori/breaking-news" href="{br_href}">
+          <span><i class="pulse-dot"></i> BREAKING</span>
+        </a>
+        <div class="ticker-viewport">
+          <div class="ticker-track">{ticker_items}</div>
+        </div>
+        <div class="top-meta-links">
+          <span>{today}</span>
+          <span>&bull;</span>
+          <a data-nav="/indeks" href="{indeks_href}">Indeks</a>
+        </div>
+      </div>
+      {top_ad}
+    </div>
     {main_html}
   </main>
 
@@ -393,7 +366,6 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
         indeks_href = esc(&app_url("/indeks")),
         home_href = esc(&app_url("/")),
         logo_src = esc(&resolve_asset("/images/logo-haimrb.jpg")),
-        cat_options = cat_options,
         bm_badge = bm_badge,
         social_html = {
             let mut items = String::new();
@@ -422,7 +394,6 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
             }
         },
         tier1_html = tier1_html,
-        tier2_html = tier2_html,
         mega_html = mega_html,
         top_ad = top_ad,
         main_html = main_html,

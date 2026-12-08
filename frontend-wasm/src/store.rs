@@ -6,7 +6,7 @@ use crate::router::Route;
 use js_sys::Date;
 
 const SEED_JSON: &str = include_str!("../../data/seedData.json");
-const STORE_KEY: &str = "haimrb_live_store_v1";
+const STORE_KEY: &str = "haimrb_live_store_v2";
 const BOOKMARKS_KEY: &str = "haimrb_bookmarks";
 const TOKEN_KEY: &str = "haimrb_token";
 const EXPIRES_KEY: &str = "haimrb_expires_at";

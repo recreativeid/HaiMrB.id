@@ -34,7 +34,7 @@ pub fn render_home(state: &AppState) -> String {
 
     // 1. LEFT RAIL (3 cols): Linimasa Berita Baru
     let mut wire_html = String::new();
-    for art in all.iter().take(7) {
+    for art in all.iter().take(4) {
         wire_html.push_str(&format!(
             r#"
 <div class="wire-item">
@@ -65,7 +65,7 @@ pub fn render_home(state: &AppState) -> String {
     }
 
     let mut matrix_html = String::new();
-    for sub in slides.iter().enumerate().filter(|(i, _)| *i != hero_idx).map(|(_, a)| a).take(4) {
+    for sub in slides.iter().enumerate().filter(|(i, _)| *i != hero_idx).map(|(_, a)| a).take(2) {
         matrix_html.push_str(&format!(
             r#"
 <article class="sub-card">
@@ -328,43 +328,33 @@ pub fn render_home(state: &AppState) -> String {
     format!(
         r##"
 <div class="container main-wrap">
-  <!-- 3 - 6 - 3 NEWSROOM DESK -->
-  <section class="newsroom-grid">
-    <!-- LEFT 3 COLS: LINIMASA BERITA BARU -->
-    <aside class="desk-card">
-      <div class="desk-card-head">
-        <span>🕒 Linimasa Berita Baru</span>
-        <a data-nav="/indeks" href="{u_indeks}" style="color:#f5b700;font-size:10.5px;">Indeks &rarr;</a>
-      </div>
-      <div class="wire-list">{wire_html}</div>
-    </aside>
-
-    <!-- CENTER 6 COLS: LAPORAN UTAMA + 2x2 MATRIX -->
-    <div>
-      <article class="lead-box">
-        <a class="lead-photo-wrap" style="display:block;" data-nav="/berita/{lead_slug}" href="{lead_href}">
+  <!-- JAPAKEHPOST-INSPIRED 2-COLUMN HERO (7 : 5) -->
+  <section class="newsroom-hero-2col">
+    <!-- LEFT 7 COLS: OVERLAY HERO HEADLINE + 2 COMPACT CARDS -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <article class="jp-hero-card">
+        <a class="jp-hero-link" data-nav="/berita/{lead_slug}" href="{lead_href}">
           <img src="{lead_img}" alt="{lead_title}" />
-          <div class="lead-badge-bar">
-            <span class="badge-red">LAPORAN UTAMA</span>
-            <span class="badge-blue">{lead_cat}</span>
+          <div class="jp-hero-grad"></div>
+          <div class="jp-hero-content">
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+              <span class="badge-red">{lead_cat}</span>
+              <span class="badge-blue">HEADLINE</span>
+            </div>
+            <h1 class="jp-hero-title">{lead_title}</h1>
+            <p class="jp-hero-excerpt">{lead_excerpt}</p>
+            <div class="jp-hero-meta">
+              <span>{lead_author} &bull; {lead_dt} &bull; {lead_views} dibaca</span>
+            </div>
           </div>
         </a>
-        <div class="lead-deck">
-          <a data-nav="/berita/{lead_slug}" href="{lead_href}">
-            <h1 class="lead-title">{lead_title}</h1>
-          </a>
-          <p class="lead-excerpt">{lead_excerpt}</p>
-          <div class="lead-footer">
-            <span>Oleh <strong style="color:#082567;">{lead_author}</strong> &bull; {lead_dt} &bull; {lead_views} dibaca</span>
-            <div class="hero-dots">{dots_html}</div>
-          </div>
-        </div>
+        <div class="jp-hero-dots">{dots_html}</div>
       </article>
 
       <div class="sub-matrix">{matrix_html}</div>
     </div>
 
-    <!-- RIGHT 3 COLS: OFFICIAL VIDEO BUMPER MONITOR + TOP 5 POPULER -->
+    <!-- RIGHT 5 COLS: BUMPER VIDEO + TERBARU & POPULER -->
     <aside style="display:flex;flex-direction:column;gap:16px;">
       <div class="tv-monitor">
         <div class="desk-card-head red-head">
@@ -383,8 +373,16 @@ pub fn render_home(state: &AppState) -> String {
 
       <div class="desk-card">
         <div class="desk-card-head">
-          <span>🔥 Berita Populer</span>
-          <a data-nav="/kategori/berita-populer" href="{u_pop}" style="color:#f5b700;font-size:10.5px;">Semua &rarr;</a>
+          <span>🕒 Berita Terbaru</span>
+          <a data-nav="/indeks" href="{u_indeks}" style="color:#f5b700;font-size:11px;">Indeks &rarr;</a>
+        </div>
+        <div class="wire-list">{wire_html}</div>
+      </div>
+
+      <div class="desk-card">
+        <div class="desk-card-head">
+          <span>🔥 Terpopuler</span>
+          <a data-nav="/kategori/berita-populer" href="{u_pop}" style="color:#f5b700;font-size:11px;">Semua &rarr;</a>
         </div>
         <div class="pop-list">{pop_html}</div>
       </div>
