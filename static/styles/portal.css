@@ -52,9 +52,10 @@ button, input, select, textarea {
 }
 
 .container {
-  max-width: 1320px;
+  width: 100%;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 18px;
 }
 
 .sr-only {
@@ -1962,4 +1963,55 @@ html, body {
 
 @media (min-width: 1024px) {
   .toast-box { bottom: 20px; }
+}
+
+/* ==================== GRID OVERFLOW PROTECTION & MINIMALIST POPPINS POLISH ==================== */
+.newsroom-grid > *,
+.stream-grid > *,
+.article-detail-layout > *,
+.studio-grid > *,
+.regional-grid > *,
+.footer-grid > *,
+.cards-grid-3 > *,
+.admin-shell > *,
+.matrix-grid > * {
+  min-width: 0;
+}
+
+.desk-card,
+.feed-list,
+.article-paper,
+.press-box,
+.ad-slot {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.desk-card-head,
+.section-title,
+.lead-title,
+.matrix-title,
+.feed-title,
+.pop-title,
+.wire-title,
+.article-headline,
+.page-banner h1 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+.desk-card-head {
+  font-weight: 700;
+}
+
+.wire-title,
+.matrix-title,
+.feed-title,
+.pop-title,
+.chip-btn,
+.cat-badge {
+  font-weight: 600;
 }
