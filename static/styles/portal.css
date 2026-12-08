@@ -226,24 +226,36 @@ button, input, select, textarea {
 }
 
 .brand-hai {
-  background: var(--red-signal);
+  background: linear-gradient(135deg, #e5102b 0%, #b80c24 100%);
   color: #ffffff;
-  padding: 3px 7px;
+  padding: 4px 9px 3px;
   border-radius: 4px;
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  font-family: 'Archivo Black', 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 0 #7a0717;
+  transform: skewX(-6deg);
 }
 
 .brand-mrb {
-  color: var(--blue-royal);
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #123c94 0%, #0a2463 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: 'Archivo Black', 'Plus Jakarta Sans', sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-style: italic;
+  filter: drop-shadow(0 1px 0 rgba(217, 4, 41, 0.35));
 }
 
 .brand-dotid {
   color: var(--red-signal);
+  -webkit-text-fill-color: var(--red-signal);
 }
 
 .brand-sub {

@@ -65,14 +65,9 @@ fn build_spa_html(page_title: &str, page_desc: &str) -> String {
   <meta property="og:site_name" content="HAI Mr B.id" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     html,body{{margin:0;padding:0;background:#F4F7FC;color:#0F172A;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}}
-    .rust-boot-splash{{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(135deg,#0A2463 0%,#123C94 60%,#B80C24 100%);color:#fff;text-align:center;padding:24px}}
-    .rust-boot-badge{{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}}
-    .rust-boot-dot{{width:8px;height:8px;border-radius:50%;background:#FF4D6A;box-shadow:0 0 0 4px rgba(255,77,106,.28)}}
-    .rust-boot-title{{font-family:'Newsreader',Georgia,serif;font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0}}
-    .rust-boot-sub{{font-size:14px;opacity:.88;margin:0;max-width:460px}}
   </style>
   <script type="application/ld+json">
   {{
@@ -99,13 +94,7 @@ fn build_spa_html(page_title: &str, page_desc: &str) -> String {
   </script>
 </head>
 <body>
-  <div id="app">
-    <div class="rust-boot-splash">
-      <div class="rust-boot-badge"><span class="rust-boot-dot"></span>HAI Mr B.id &bull; Rust WebAssembly Newsroom</div>
-      <h1 class="rust-boot-title">HAI Mr B.id</h1>
-      <p class="rust-boot-sub">Memuat portal berita multiplatform PT. Haji Abdullah Iman Cirebon...</p>
-    </div>
-  </div>
+  <div id="app"></div>
   <script type="module">
     function detectBase() {{
       const host = location.hostname.toLowerCase();

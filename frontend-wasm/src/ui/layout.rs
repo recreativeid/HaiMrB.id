@@ -203,7 +203,7 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
           <div>
             <div class="brand-title-row">
               <span class="brand-hai">HAI</span>
-              <span class="brand-mrb">Mr B<span class="brand-dotid">.id</span></span>
+              <span class="brand-mrb">MR B<span class="brand-dotid">.ID</span></span>
             </div>
             <div class="brand-sub">Media Multiplatform &bull; PT HAI Cirebon</div>
           </div>
@@ -291,7 +291,7 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
               <img src="{logo_src}" alt="HAI MR B News" style="height:52px;width:52px;border-radius:50%;background:#fff;padding:2px;" />
               <div>
-                <div style="font-size:18px;font-weight:900;color:#ffffff;">HAI Mr B<span style="color:#f5b700;">.id</span></div>
+                <div style="font-size:18px;font-weight:900;color:#ffffff;">HAI MR B<span style="color:#f5b700;">.ID</span></div>
                 <div style="font-size:10.5px;font-weight:700;color:#93c5fd;">{company}</div>
               </div>
             </div>
