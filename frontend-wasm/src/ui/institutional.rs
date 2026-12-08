@@ -1,4 +1,4 @@
-use crate::store::{app_url, esc, resolve_asset, AppState};
+use crate::store::{app_url, esc, AppState};
 
 pub fn render_institutional(state: &AppState, active_tab: &str) -> String {
     let tabs = [
@@ -45,93 +45,33 @@ pub fn render_institutional(state: &AppState, active_tab: &str) -> String {
 
 fn render_profil_tab(state: &AppState) -> String {
     let s = &state.db.settings;
-    let bumper = state.official_bumper_video();
-    format!(
-        r#"
-<div class="page-banner">
-  <div style="font-size:11px;font-weight:900;color:#f5b700;text-transform:uppercase;">Profil Perusahaan Pers</div>
-  <h1>HAI Mr B.id — MEDIA MULTIPLATFORM HAI MR B NEWS</h1>
-  <p style="margin:0;font-size:13px;color:#dbeafe;">Dikelola oleh {company}</p>
-</div>
-
-<div class="desk-card" style="padding:22px;margin-bottom:20px;">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start;">
-    <div>
-      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-        <img src="{logo}" alt="Logo Resmi HAI MR B News" style="height:76px;width:76px;border-radius:50%;border:2px solid #0b3c9d;" />
-        <div>
-          <h2 style="margin:0;color:#082567;font-size:20px;">HAI Mr B.id (HAI MR B News)</h2>
-          <div style="color:#d9141d;font-size:12px;font-weight:800;">{tagline}</div>
-        </div>
-      </div>
-      <p style="font-size:13px;color:#334155;line-height:1.7;">
-        Media Multiplatform <strong>HAI MR B News (HAI Mr B.id)</strong> dikelola oleh <strong>{company}</strong>.
-        Menghadirkan jurnalisme cepat, akurat, berimbang, serta terintegrasi di kanal web, YouTube, Instagram, Facebook, TikTok, dan X.
-      </p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
-        <div style="background:#edf3ff;padding:10px;border-radius:5px;font-size:12px;">
-          <span style="font-size:10px;color:#64748b;display:block;font-weight:800;">NOMOR AHU</span>
-          <strong>{ahu}</strong>
-        </div>
-        <div style="background:#edf3ff;padding:10px;border-radius:5px;font-size:12px;">
-          <span style="font-size:10px;color:#64748b;display:block;font-weight:800;">NPWP PERUSAHAAN</span>
-          <strong>{npwp}</strong>
-        </div>
-        <div style="background:#fff1f2;padding:10px;border-radius:5px;font-size:12px;">
-          <span style="font-size:10px;color:#64748b;display:block;font-weight:800;">NIB</span>
-          <strong>{nib}</strong>
-        </div>
-        <div style="background:#fff1f2;padding:10px;border-radius:5px;font-size:12px;">
-          <span style="font-size:10px;color:#64748b;display:block;font-weight:800;">KBLI</span>
-          <strong>{kbli}</strong>
-        </div>
-      </div>
-    </div>
-
-    <div class="tv-monitor">
-      <div class="desk-card-head red-head"><span>📺 Video Bumper Logo Official</span></div>
-      <video src="{bumper_src}" poster="{logo}" controls playsinline></video>
-      <div class="tv-bar">
-        <span>Identitas Siaran Multiplatform HAI MR B News</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div id="kontak" class="desk-card" style="background:linear-gradient(120deg,#04153b,#0b3c9d);color:#fff;padding:22px;border-bottom:4px solid #d9141d;">
-  <h2 style="margin:0 0 12px;color:#f5b700;font-size:18px;">Alamat Redaksi, Hotline WA, Marketing &amp; Iklan</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;font-size:12.5px;">
-    <div style="background:rgba(255,255,255,0.1);padding:14px;border-radius:5px;">
-      <strong>📍 Alamat Redaksi</strong>
-      <p style="margin:6px 0 0;color:#dbeafe;">{addr}</p>
-    </div>
-    <div style="background:rgba(255,255,255,0.1);padding:14px;border-radius:5px;">
-      <strong>📞 Hotline / WhatsApp</strong>
-      <p style="margin:6px 0 0;">
-        <a href="https://wa.me/628138839049" target="_blank" style="color:#f5b700;display:block;">WA 1: 08138839049</a>
-        <a href="https://wa.me/628981256242" target="_blank" style="color:#f5b700;display:block;">WA 2: 08981256242</a>
-      </p>
-    </div>
-    <div style="background:rgba(255,255,255,0.1);padding:14px;border-radius:5px;">
-      <strong>✉️ Email &amp; Divisi Usaha</strong>
-      <p style="margin:6px 0 0;color:#dbeafe;">
-        Email: {email}<br/>
-        Marketing: Sanita/Endel &bull; Sirkulasi: Pepen &bull; Iklan: Tarsidi
-      </p>
-    </div>
-  </div>
-</div>"#,
-        company = esc(&s.company_name),
-        logo = esc(&resolve_asset("/images/logo-haimrb.jpg")),
-        tagline = esc(&s.site_tagline),
-        ahu = esc(&s.company_ahu),
-        npwp = esc(&s.company_npwp),
-        nib = esc(&s.company_nib),
-        kbli = esc(&s.company_kbli),
-        bumper_src = esc(&resolve_asset(&bumper.video_url)),
-        addr = esc(&s.office_address),
-        email = esc(&s.redaksi_email),
-    )
+    let mut channels = String::new();
+    for (label, path) in [
+        ("Beranda", "/"), ("Daerah", "/kategori/daerah"), ("Nasional", "/kategori/nasional"),
+        ("Seni", "/kategori/seni"), ("Budaya", "/kategori/budaya"), ("Pariwisata", "/kategori/pariwisata"),
+        ("Sejarah", "/kategori/sejarah"), ("Kuliner", "/kategori/kuliner"), ("Kerajinan", "/kategori/kerajinan"),
+        ("Pendidikan", "/kategori/pendidikan"), ("Kesehatan", "/kategori/kesehatan"), ("Ekonomi", "/kategori/ekonomi"),
+        ("Politik", "/kategori/politik"), ("Hukum", "/kategori/hukum"), ("Pemerintahan", "/kategori/pemerintahan"),
+        ("Pertanian", "/kategori/pertanian"), ("Ling. Hidup", "/kategori/lingkungan-hidup"), ("Perempuan", "/kategori/perempuan"),
+        ("Anak Muda", "/kategori/anak-muda"), ("Teknologi", "/kategori/teknologi"), ("Sosial", "/kategori/sosial"),
+        ("Profil", "/profil"), ("Opini", "/kategori/opini"), ("Olahraga", "/kategori/olahraga"), ("Indeks Berita", "/indeks"),
+        ("Breaking News", "/kategori/breaking-news"), ("Berita Baru", "/kategori/berita-baru"),
+        ("Berita Populer", "/kategori/berita-populer"), ("Berita Foto", "/kategori/berita-foto"), ("Berita Video", "/kategori/berita-video"),
+    ] {
+        channels.push_str(&format!(r#"<a data-nav="{path}" href="{href}">{label} <span>→</span></a>"#, href = esc(&app_url(path))));
+    }
+    format!(r#"
+<div class="page-banner"><div class="eyebrow">Profil Perusahaan Pers</div><h1>HAI Mr B.id</h1><p>Media Multiplatform HAI MR B News · {company}</p></div>
+{video}
+<section class="desk-card company-profile"><div class="section-head"><h2 class="section-title"><span class="bar"></span>Profil &amp; Legalitas</h2></div>
+<div class="company-profile-grid"><div><p>Media Multiplatform <strong>HAI MR B News</strong> dikelola oleh <strong>{company}</strong>. Portal berita HAI Mr B.id menghadirkan informasi daerah dan nasional, seni, budaya, pariwisata, serta kehidupan masyarakat melalui jurnalisme yang berimbang dan bertanggung jawab.</p><dl class="company-summary"><div><dt>Pemimpin Perusahaan / Redaksi</dt><dd>{leader}</dd></div><div><dt>Jenis Website</dt><dd>Portal Berita</dd></div><div><dt>Nama Website / Domain</dt><dd>HAI Mr B.id / haimrb.id</dd></div></dl></div>
+<dl class="company-legal"><div><dt>Nomor AHU</dt><dd>{ahu}</dd></div><div><dt>NPWP</dt><dd>{npwp}</dd></div><div><dt>NIB</dt><dd>{nib}</dd></div><div><dt>KBLI</dt><dd>{kbli}</dd></div></dl></div>
+<div class="company-social"><h3>Media Sosial</h3><p>Jaringan media multiplatform HAI MR B News.</p>{socials}</div></section>
+<section id="kontak" class="desk-card company-contacts"><div class="section-head"><h2 class="section-title"><span class="bar"></span>Alamat &amp; Kontak Redaksi</h2></div><div class="company-contact-grid"><div><h3>Alamat Redaksi</h3><p>{address}</p></div><div><h3>Hotline / WhatsApp</h3><div class="company-contact-links">{contacts}</div><a class="company-email" href="mailto:{email}">{email}</a></div><div><h3>Divisi Usaha</h3><dl><div><dt>Marketing</dt><dd>Sanita/Endel</dd></div><div><dt>Sirkulasi</dt><dd>Pepen</dd></div><div><dt>Iklan</dt><dd>Tarsidi</dd></div></dl></div></div></section>
+<section class="desk-card company-channels"><div class="section-head"><h2 class="section-title"><span class="bar"></span>30 Kanal &amp; Fitur Portal</h2></div><nav aria-label="Seluruh kanal berita">{channels}</nav></section>"#,
+        company = esc(&s.company_name), leader = esc(&s.leader_name), ahu = esc(&s.company_ahu), npwp = esc(&s.company_npwp),
+        nib = esc(&s.company_nib), kbli = esc(&s.company_kbli), address = esc(&s.office_address), email = esc(&s.redaksi_email),
+        video = crate::ui::profile::render_profile_video(state), contacts = crate::ui::profile::contact_links(state), socials = crate::ui::profile::social_channels(state))
 }
 
 fn render_redaksi_tab(state: &AppState) -> String {
@@ -140,8 +80,8 @@ fn render_redaksi_tab(state: &AppState) -> String {
         cards.push_str(&format!(
             r#"
 <div class="redaksi-card">
-  <span style="font-size:10px;font-weight:900;text-transform:uppercase;color:#d9141d;">{div}</span>
-  <h3 style="margin:3px 0;font-size:14.5px;color:#082567;">{name}</h3>
+  <span style="font-size:10px;font-weight:900;text-transform:uppercase;color:#c8102e;">{div}</span>
+  <h3 style="margin:3px 0;font-size:14.5px;color:#0f172a;">{name}</h3>
   <div style="font-size:12px;font-weight:800;color:#0f172a;">{pos}</div>
   <div style="font-size:11.5px;color:#64748b;margin-top:4px;">{desc}</div>
 </div>"#,
@@ -155,21 +95,21 @@ fn render_redaksi_tab(state: &AppState) -> String {
     format!(
         r#"
 <div class="page-banner">
-  <div style="font-size:11px;font-weight:900;color:#f5b700;text-transform:uppercase;">Dewan Redaksi &amp; Biro Daerah</div>
+  <div style="font-size:11px;font-weight:900;color:#e2e8f0;text-transform:uppercase;">Dewan Redaksi &amp; Biro Daerah</div>
   <h1>SUSUNAN REDAKSI HAI MR B NEWS</h1>
-  <p style="margin:0;font-size:13px;color:#dbeafe;">{company} &bull; AHU-003311.AH.01.31.2022 &bull; KBLI 63122 &amp; 58130</p>
+  <p style="margin:0;font-size:13px;color:#dbeafe;">{company} &bull; {ahu} &bull; KBLI {kbli}</p>
 </div>
 
 <div class="desk-card" style="padding:20px;margin-bottom:20px;">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px;">
-    <div style="background:#edf3ff;padding:16px;border-radius:6px;border-left:4px solid #0b3c9d;font-size:13px;line-height:1.7;">
-      <div><strong style="color:#d9141d;">Pemimpin Perusahaan / Redaksi:</strong><br/><strong style="font-size:16px;color:#082567;">MOH RIFAI</strong></div>
-      <div style="margin-top:8px;"><strong style="color:#d9141d;">Penasehat Hukum:</strong><br/>Dr. H. Harmono, SH, MH</div>
-      <div style="margin-top:8px;"><strong style="color:#d9141d;">Redaktur Pelaksana:</strong><br/>Mohammad Abdillah Farhan</div>
-      <div style="margin-top:8px;"><strong style="color:#d9141d;">Redaktur:</strong><br/>Ana Sumianah, Naufal Rifan Analisa, Mohammad Alfian Darmawan</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:20px;">
+    <div style="background:#fff1f2;padding:16px;border-radius:6px;border-left:4px solid #c8102e;font-size:13px;line-height:1.7;">
+      <div><strong style="color:#c8102e;">Pemimpin Perusahaan / Redaksi:</strong><br/><strong style="font-size:16px;color:#0f172a;">MOH RIFAI</strong></div>
+      <div style="margin-top:8px;"><strong style="color:#c8102e;">Penasehat Hukum:</strong><br/>Dr. H. Harmono, SH, MH</div>
+      <div style="margin-top:8px;"><strong style="color:#c8102e;">Redaktur Pelaksana:</strong><br/>Mohammad Abdillah Farhan</div>
+      <div style="margin-top:8px;"><strong style="color:#c8102e;">Redaktur:</strong><br/>Ana Sumianah, Naufal Rifan Analisa, Mohammad Alfian Darmawan</div>
     </div>
-    <div style="background:#fff1f2;padding:16px;border-radius:6px;border-left:4px solid #d9141d;font-size:12.5px;line-height:1.7;">
-      <strong style="color:#d9141d;text-transform:uppercase;display:block;margin-bottom:6px;">Wartawan / Reporter Biro Daerah</strong>
+    <div style="background:#fff1f2;padding:16px;border-radius:6px;border-left:4px solid #c8102e;font-size:12.5px;line-height:1.7;">
+      <strong style="color:#c8102e;text-transform:uppercase;display:block;margin-bottom:6px;">Wartawan / Reporter Biro Daerah</strong>
       <div><strong>CIREBON:</strong> Mohammad Abdul Mukti, Maesaroh</div>
       <div><strong>JAKARTA:</strong> Sunariyadi</div>
       <div><strong>BEKASI:</strong> Mohammad Wahidin, Reza, Arya</div>
@@ -184,6 +124,7 @@ fn render_redaksi_tab(state: &AppState) -> String {
   <div class="redaksi-grid">{cards}</div>
 </div>"#,
         company = esc(&state.db.settings.company_name),
+        ahu = esc(&state.db.settings.company_ahu), kbli = esc(&state.db.settings.company_kbli),
         cards = cards,
     )
 }
@@ -205,7 +146,7 @@ fn render_kode_etik_tab() -> String {
     let mut items = String::new();
     for (p, d) in pasal {
         items.push_str(&format!(
-            r#"<div style="padding:12px;border:1px solid #d8e0ee;border-left:4px solid #0b3c9d;border-radius:4px;margin-bottom:10px;background:#f8fafc;"><strong style="color:#082567;">{}</strong><p style="margin:4px 0 0;font-size:13px;color:#334155;">{}</p></div>"#,
+            r#"<div style="padding:12px;border:1px solid #e2e8f0;border-left:4px solid #c8102e;border-radius:4px;margin-bottom:10px;background:#f8fafc;"><strong style="color:#0f172a;">{}</strong><p style="margin:4px 0 0;font-size:13px;color:#334155;">{}</p></div>"#,
             p, d
         ));
     }
@@ -224,7 +165,7 @@ fn render_pedoman_tab() -> String {
     let mut items = String::new();
     for (t, d) in butir {
         items.push_str(&format!(
-            r#"<div style="padding:12px;border:1px solid #d8e0ee;border-left:4px solid #d9141d;border-radius:4px;margin-bottom:10px;background:#fff;"><strong style="color:#d9141d;">{}</strong><p style="margin:4px 0 0;font-size:13px;color:#334155;">{}</p></div>"#,
+            r#"<div style="padding:12px;border:1px solid #e2e8f0;border-left:4px solid #c8102e;border-radius:4px;margin-bottom:10px;background:#fff;"><strong style="color:#c8102e;">{}</strong><p style="margin:4px 0 0;font-size:13px;color:#334155;">{}</p></div>"#,
             t, d
         ));
     }
@@ -247,7 +188,7 @@ fn render_disclaimer_tab() -> String {
 <div class="desk-card" style="padding:20px;font-size:13.5px;line-height:1.7;color:#334155;">
   <p><strong>1. Badan Hukum Penerbit:</strong> Media Multiplatform HAI MR B News (HAI Mr B.id) diterbitkan oleh PT. Haji Abdullah Iman Cirebon (AHU-003311.AH.01.31.2022, NPWP 65.141.632-455.000, NIB 2204220018356, KBLI 63122 &amp; 58130).</p>
   <p><strong>2. Identitas Resmi Wartawan:</strong> Seluruh wartawan HAI MR B News dibekali KTA dan Surat Tugas resmi serta namanya tercantum pada halaman Susunan Redaksi situs ini.</p>
-  <p><strong>3. Larangan Gratifikasi:</strong> Wartawan dilarang meminta atau menerima imbalan dalam bentuk apapun dari narasumber. Aduan dapat dilaporkan melalui Hotline 08138839049 / 08981256242.</p>
+  <p><strong>3. Larangan Gratifikasi:</strong> Wartawan dilarang meminta atau menerima imbalan dalam bentuk apapun dari narasumber. Aduan dapat dilaporkan melalui Hotline 08138839049 / 08981256242 / 08891256242.</p>
 </div>"#.to_string()
 }
 

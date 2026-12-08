@@ -72,7 +72,7 @@ pub fn render_category(state: &AppState, slug: &str) -> String {
             };
             tiles.push_str(&format!(
                 r#"
-<button type="button" class="desk-card" style="text-align:left;cursor:pointer;padding:0;border-top:3px solid #d9141d;" data-video-id="{id}">
+<button type="button" class="desk-card" style="text-align:left;cursor:pointer;padding:0;border-top:3px solid #c8102e;" data-video-id="{id}">
   <div class="video-tile-thumb">
     <img src="{thumb}" alt="{t}" />
     <div class="play-overlay"><span class="play-circle">▶</span></div>
@@ -109,7 +109,7 @@ pub fn render_category(state: &AppState, slug: &str) -> String {
     }
     if cards.is_empty() && !is_video {
         cards = format!(
-            r#"<div class="desk-card" style="padding:36px;text-align:center;">Belum ada berita di rubrik ini. <a data-nav="/" href="{home}" style="color:#d9141d;font-weight:800;">Kembali ke Beranda</a></div>"#,
+            r#"<div class="desk-card" style="padding:36px;text-align:center;">Belum ada berita di rubrik ini. <a data-nav="/" href="{home}" style="color:#c8102e;font-weight:800;">Kembali ke Beranda</a></div>"#,
             home = esc(&app_url("/"))
         );
     }
@@ -118,7 +118,7 @@ pub fn render_category(state: &AppState, slug: &str) -> String {
         format!(
             r#"<div style="display:flex;justify-content:center;gap:10px;margin-top:20px;">
   <button type="button" class="btn-sm-blue" data-cat-page="{prev}" {p_dis}>&lsaquo; Sebelumnya</button>
-  <span style="padding:5px 12px;font-size:12px;font-weight:800;background:#fff;border:1px solid #d8e0ee;border-radius:4px;">Halaman {page} / {tp}</span>
+  <span style="padding:5px 12px;font-size:12px;font-weight:800;background:#fff;border:1px solid #e2e8f0;border-radius:4px;">Halaman {page} / {tp}</span>
   <button type="button" class="btn-sm-blue" data-cat-page="{next}" {n_dis}>Selanjutnya &rsaquo;</button>
 </div>"#,
             prev = page.saturating_sub(1),
@@ -140,7 +140,7 @@ pub fn render_category(state: &AppState, slug: &str) -> String {
   <div class="page-banner">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
       <div>
-        <div style="font-size:11px;font-weight:900;color:#f5b700;text-transform:uppercase;letter-spacing:0.08em;">
+        <div style="font-size:11px;font-weight:900;color:#e2e8f0;text-transform:uppercase;letter-spacing:0.08em;">
           Kanal HAI Mr B.id &bull; {total} Berita
         </div>
         <h1>{title}</h1>

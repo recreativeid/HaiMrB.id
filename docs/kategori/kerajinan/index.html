@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kerajinan — HAI Mr B.id</title>
   <meta name="description" content="Karya kriya, batik, rotan, ukir, dan industri kreatif lokal" />
-  <meta name="theme-color" content="#0A2463" />
+  <meta name="theme-color" content="#0B0F19" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Kerajinan — HAI Mr B.id" />
   <meta property="og:description" content="Karya kriya, batik, rotan, ukir, dan industri kreatif lokal" />
   <meta property="og:site_name" content="HAI Mr B.id" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Merriweather:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
   <style>
     html,body{margin:0;padding:0;background:#F1F5F9;color:#0F172A;font-family:'Inter',system-ui,-apple-system,sans-serif}
   </style>
@@ -51,7 +51,7 @@
         if (seg) return "/" + seg + "/";
       }
       const lower = path.toLowerCase();
-      for (const prefix of ["/hai%20mr%20b.id", "/hai mr b.id", "/haimrb.id"]) {
+      for (const prefix of ["/hai%20mr%20b.id", "/hai mr b.id", "/haimrb.id", "/hai"]) {
         if (lower === prefix || lower.startsWith(prefix + "/")) {
           return path.slice(0, prefix.length) + "/";
         }
@@ -59,9 +59,10 @@
       return "/";
     }
     const base = detectBase();
+    const assetVersion = "4b2a4f5b945b060d";
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = base + "assets/portal.css";
+    css.href = base + "assets/portal.css?v=" + assetVersion;
     document.head.appendChild(css);
 
     const ico = document.createElement("link");
@@ -71,8 +72,8 @@
     document.head.appendChild(ico);
 
     try {
-      const wasmMod = await import(base + "assets/haimrb_wasm.js");
-      await wasmMod.default(base + "assets/haimrb_wasm_bg.wasm");
+      const wasmMod = await import(base + "assets/haimrb_wasm.js?v=" + assetVersion);
+      await wasmMod.default(base + "assets/haimrb_wasm_bg.wasm?v=" + assetVersion);
     } catch (err) {
       const app = document.getElementById("app");
       if (app) {

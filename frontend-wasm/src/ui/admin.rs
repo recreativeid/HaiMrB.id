@@ -1,195 +1,154 @@
 use crate::store::{app_url, esc, format_views, resolve_asset, AppState};
+use crate::ui::icons::icon;
 
 pub fn render_admin_login(state: &AppState) -> String {
-    let err_box = if state.admin_error.is_empty() {
-        String::new()
-    } else {
-        format!(
-            r#"<div style="background:#fff1f2;border:1px solid #fecdd3;color:#9e0b12;padding:10px 12px;border-radius:5px;font-size:12px;font-weight:700;margin-bottom:14px;">{}</div>"#,
-            esc(&state.admin_error)
-        )
+    let error = if state.admin_error.is_empty() { String::new() } else {
+        format!(r#"<div class="login-error" role="alert">{}</div>"#, esc(&state.admin_error))
     };
-
-    format!(
-        r#"
-<div style="min-height:100vh;background:linear-gradient(135deg,#04153b,#0b3c9d 60%,#9e0b12);display:flex;align-items:center;justify-content:center;padding:20px;">
-  <div style="width:100%;max-width:440px;background:#ffffff;border-radius:8px;overflow:hidden;border-top:5px solid #d9141d;box-shadow:0 24px 60px rgba(0,0,0,0.4);">
-    <div style="padding:24px 24px 16px;text-align:center;border-bottom:1px solid #d8e0ee;">
-      <img src="{logo}" alt="HAI MR B News" style="height:74px;width:74px;margin:0 auto 10px;border-radius:50%;border:2px solid #0b3c9d;" />
-      <div style="font-size:18px;font-weight:900;color:#082567;">CMS Redaksi HAI Mr B<span style="color:#d9141d;">.id</span></div>
-      <div style="font-size:11px;font-weight:700;color:#64748b;margin-top:3px;">PT. Haji Abdullah Iman Cirebon (Rust WASM CMS)</div>
+    format!(r#"
+<div class="login-page">
+  <header class="login-top"><div class="container"><a data-nav="/" href="{home}">{back} Kunjungi Portal Publik HAI Mr B.id</a><span>PORTAL CMS REDAKSI</span></div></header>
+  <main class="login-main"><div class="login-card">
+    <div class="login-brand">
+      <a class="brand-lockup" data-nav="/" href="{home}"><img class="brand-emblem" src="{logo}" alt="HAI Mr B.id" /><div><div class="brand-title-row"><span class="brand-hai">HAI MR B<span class="brand-dotid">.ID</span></span><span class="brand-news">NEWS</span></div><div class="brand-sub">Fakta Tajam, Berimbang &amp; Tepercaya</div></div></a>
+      <p>Sistem Editorial &amp; Content Management</p><span>PT. Haji Abdullah Iman Cirebon</span>
     </div>
-    <div style="padding:24px;">
-      {err_box}
+    <div class="login-body">
+      <div class="login-welcome"><h1>Selamat Datang Kembali</h1><p>Silakan masuk untuk mengelola konten redaksi Anda.</p></div>
+      {error}
       <form data-form="admin-login">
-        <div style="margin-bottom:14px;">
-          <label style="display:block;font-size:12px;font-weight:800;margin-bottom:5px;">Username / Email Redaksi</label>
-          <input type="text" id="login-ident" class="form-input" required placeholder="haimrbid@gmail.com atau admin" />
-        </div>
-        <div style="margin-bottom:18px;">
-          <label style="display:block;font-size:12px;font-weight:800;margin-bottom:5px;">Kata Sandi</label>
-          <input type="password" id="login-pass" class="form-input" required placeholder="Masukkan kata sandi" />
-        </div>
-        <button type="submit" class="btn-primary" style="width:100%;padding:11px;">Masuk ke Panel Redaksi</button>
+        <div class="login-field"><label for="login-ident">Email / Username</label><div class="input-with-icon">{mail}<input type="text" id="login-ident" name="username" class="form-input" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Masukkan email / username" /></div></div>
+        <div class="login-field"><label for="login-pass">Kata Sandi</label><div class="input-with-icon">{lock}<input type="password" id="login-pass" name="password" class="form-input" required autocomplete="current-password" placeholder="Masukkan kata sandi" /><button type="button" class="password-toggle" data-action="toggle-password" aria-label="Tampilkan kata sandi" aria-pressed="false">{eye}</button></div></div>
+        <div class="login-session">{clock}<span>Batas waktu sesi aktif</span><strong>20 menit</strong></div>
+        <button type="submit" class="btn-primary login-submit">Masuk ke Panel Redaksi {arrow}</button>
       </form>
-      <div style="margin-top:16px;text-align:center;">
-        <a data-nav="/" href="{home}" style="font-size:12px;font-weight:700;color:#0b3c9d;">&larr; Kembali ke Portal Berita</a>
-      </div>
+      <a class="login-back" data-nav="/" href="{home}">{back} Kembali ke Portal Berita</a>
     </div>
-  </div>
+  </div></main>
+  <footer class="login-footer">© 2026 HAI Mr B.id <span>PT. Haji Abdullah Iman Cirebon</span></footer>
 </div>"#,
-        logo = esc(&resolve_asset("/images/logo-haimrb.jpg")),
-        err_box = err_box,
-        home = esc(&app_url("/")),
+        home = esc(&app_url("/")), logo = esc(&resolve_asset("/images/logo-haimrb.jpg")),
+        back = icon("back"), mail = icon("mail"), lock = icon("lock"), eye = icon("eye"), clock = icon("clock"), arrow = icon("arrow"),
     )
 }
 
 pub fn render_admin_shell(state: &AppState, section: &str) -> String {
-    let nav_items = [
-        ("dashboard", "📊 Dashboard", "/admin"),
-        ("berita", "📰 Kelola Berita", "/admin/berita"),
-        ("kategori", "🏷 Kategori / Rubrik", "/admin/kategori"),
-        ("video", "🎬 Berita Video", "/admin/video"),
-        ("redaksi", "👥 Susunan Redaksi", "/admin/redaksi"),
-        ("komentar", "💬 Komentar", "/admin/komentar"),
-        ("iklan", "📢 Iklan & Banner", "/admin/iklan"),
-        ("akun", "🔑 Ganti Email & Sandi", "/admin/akun"),
-        ("pengaturan", "⚙ Pengaturan Portal", "/admin/pengaturan"),
+    let items = [
+        ("dashboard", "Dashboard", "/admin", "home"), ("berita", "Berita", "/admin/berita", "news"),
+        ("kategori", "Kategori / Rubrik", "/admin/kategori", "tag"), ("video", "Video", "/admin/video", "video"),
+        ("redaksi", "Profil Redaksi", "/admin/redaksi", "users"), ("komentar", "Komentar", "/admin/komentar", "comment"),
+        ("iklan", "Iklan & Banner", "/admin/iklan", "ad"), ("halaman", "Halaman Portal", "/admin/halaman", "news"),
+        ("pengguna", "Pengguna", "/admin/pengguna", "users"), ("akun", "Akun Saya", "/admin/akun", "lock"),
+        ("pengaturan", "Pengaturan Portal", "/admin/pengaturan", "settings"),
     ];
-
-    let mut nav_html = String::new();
-    for (sec, lbl, path) in nav_items {
-        let act = sec == section || (sec == "dashboard" && section.is_empty());
-        nav_html.push_str(&format!(
-            r#"<a class="admin-nav-btn {act}" data-nav="{p}" href="{href}">{lbl}</a>"#,
-            act = if act { "active" } else { "" },
-            p = path,
-            href = esc(&app_url(path)),
-            lbl = lbl,
-        ));
+    let mut nav = String::new();
+    let mut title = "Dashboard";
+    for (key, label, path, symbol) in items {
+        if key == "pengguna" { nav.push_str(r#"<div class="admin-nav-label">Sistem</div>"#); }
+        let active = key == section || (key == "dashboard" && section.is_empty());
+        if active { title = label; }
+        nav.push_str(&format!(r#"<a class="admin-nav-btn {active}" data-nav="{path}" href="{href}" {current}>{icon}<span>{label}</span></a>"#,
+            active = if active { "active" } else { "" }, href = esc(&app_url(path)), icon = icon(symbol),
+            current = if active { r#"aria-current="page""# } else { "" }));
     }
-
     let content = match section {
-        "berita" => render_admin_articles(state),
-        "kategori" => render_admin_categories(state),
-        "video" => render_admin_videos(state),
-        "redaksi" => render_admin_editorial(state),
-        "komentar" => render_admin_comments(state),
-        "iklan" => render_admin_ads(state),
-        "akun" => render_admin_account(state),
-        "pengaturan" => render_admin_settings(state),
+        "berita" => render_admin_articles(state), "kategori" => render_admin_categories(state),
+        "video" => render_admin_videos(state), "redaksi" => render_admin_editorial(state),
+        "komentar" => render_admin_comments(state), "iklan" => render_admin_ads(state),
+        "akun" => render_admin_account(state), "pengaturan" => render_admin_settings(state),
+        "pengguna" => render_admin_users(state), "halaman" => render_admin_pages(),
         _ => render_admin_dashboard(state),
     };
-
-    let uname = state
-        .user
-        .as_ref()
-        .map(|u| u.name.clone())
-        .unwrap_or_else(|| "Admin".to_string());
-
-    let toast_html = state
-        .toast
-        .as_ref()
-        .map(|t| {
-            format!(
-                r#"<div class="toast-box {cls}">{msg}</div>"#,
-                cls = if t.is_error { "error" } else { "" },
-                msg = esc(&t.msg)
-            )
-        })
-        .unwrap_or_default();
-
-    format!(
-        r#"
-<div class="admin-shell">
-  <aside class="admin-sidebar">
-    <div style="padding:16px;border-bottom:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;gap:10px;">
-      <img src="{logo}" alt="HAI Mr B.id" style="height:40px;width:40px;border-radius:50%;background:#fff;padding:2px;" />
-      <div>
-        <div style="font-size:13px;font-weight:900;color:#fff;">CMS REDAKSI</div>
-        <div style="font-size:10px;color:#f5b700;font-weight:700;">HAI Mr B.id (Rust)</div>
-      </div>
-    </div>
-    <nav style="padding:12px;flex:1;display:flex;flex-direction:column;gap:4px;">{nav_html}</nav>
-    <div style="padding:12px;border-top:1px solid rgba(255,255,255,0.12);font-size:11.5px;">
-      <div>Login: <strong style="color:#fff;">{uname}</strong></div>
-    </div>
+    let section_heading = if title == "Dashboard" { String::new() } else {
+        let description = match section {
+            "berita" => "Tulis, perbarui, dan kelola berita portal Anda.",
+            "kategori" => "Atur rubrik untuk mengorganisasi liputan redaksi.",
+            "video" => "Kelola video liputan dan tayangan HAI Mr B.id.",
+            "redaksi" => "Kelola susunan tim dan biro redaksi.",
+            "komentar" => "Tinjau tanggapan yang dikirimkan pembaca.",
+            "iklan" => "Atur penempatan iklan dan banner portal.",
+            "akun" => "Perbarui nama, email, dan kata sandi akun Anda.",
+            "pengguna" => "Daftar akun dan peran yang terdaftar di redaksi.",
+            "halaman" => "Informasi perusahaan dan kebijakan yang tersedia di portal.",
+            _ => "Kelola identitas, kontak, dan kanal media sosial portal.",
+        };
+        format!(r#"<div class="admin-page-heading"><div><h1>{title}</h1><p>{description}</p></div></div>"#)
+    };
+    let user = state.user.as_ref().map(|u| u.name.as_str()).unwrap_or("Redaksi");
+    let role = state.user.as_ref().map(|u| u.role.as_str()).unwrap_or("Administrator");
+    let initial = user.chars().next().unwrap_or('R');
+    let toast = state.toast.as_ref().map(|t| format!(r#"<div role="status" class="toast-box {class}">{message}</div>"#,
+        class = if t.is_error { "error" } else { "" }, message = esc(&t.msg))).unwrap_or_default();
+    format!(r#"
+<div class="admin-shell {open}">
+  <button type="button" class="admin-sidebar-overlay" data-action="toggle-admin-sidebar" aria-label="Tutup menu"></button>
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="admin-brand"><a class="brand-lockup" data-nav="/admin" href="{dashboard}"><img class="brand-emblem" src="{logo}" alt="" /><div><div class="brand-title-row"><span class="brand-hai">HAI MR B<span class="brand-dotid">.ID</span></span><span class="brand-news">NEWS</span></div><div class="brand-sub">Panel Redaksi</div></div></a><button type="button" class="header-icon admin-sidebar-close" data-action="toggle-admin-sidebar" aria-label="Tutup menu">{close}</button></div>
+    <nav class="admin-nav" aria-label="Menu admin"><div class="admin-nav-label">Menu Editorial</div>{nav}</nav>
+    <div class="admin-profile"><span class="user-avatar">{initial}</span><div><strong>{user}</strong><span>{role}</span></div><button type="button" class="header-icon" data-action="admin-logout" aria-label="Keluar">{logout}</button></div>
   </aside>
-
-  <div style="display:flex;flex-direction:column;min-width:0;">
-    <header class="admin-topbar">
-      <div>
-        <strong style="color:#082567;font-size:15px;">Panel Redaksi HAI MR B News</strong>
-        <div style="font-size:11px;color:#64748b;">PT. Haji Abdullah Iman Cirebon</div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <a data-nav="/" href="{home}" class="btn-sm-blue">Lihat Portal</a>
-        <button type="button" data-action="admin-logout" class="btn-danger">Keluar</button>
-      </div>
-    </header>
-    <main class="admin-content">{content}</main>
-  </div>
-  {toast_html}
+  <div class="admin-workspace">
+    <header class="admin-topbar"><div class="admin-topbar-title"><button type="button" class="admin-menu-toggle" data-action="toggle-admin-sidebar" aria-label="Buka menu admin" aria-expanded="{expanded}">{menu}</button><div><span class="admin-breadcrumb">Ruang Redaksi /</span><strong>{title}</strong></div></div><div class="admin-topbar-actions"><a data-nav="/" href="{home}" class="btn-outline">Lihat Portal {arrow}</a><a data-nav="/admin/berita" href="{articles}" class="btn-primary admin-write">+ Tulis Berita</a><span class="user-avatar user-avatar-small" title="{user}">{initial}</span></div></header>
+    <main class="admin-content">{section_heading}{content}</main>
+    <footer class="admin-footer"><span>© 2026 HAI Mr B.id</span><span>PT. Haji Abdullah Iman Cirebon</span></footer>
+  </div>{toast}
 </div>"#,
-        logo = esc(&resolve_asset("/images/logo-haimrb.jpg")),
-        nav_html = nav_html,
-        uname = esc(&uname),
-        home = esc(&app_url("/")),
-        content = content,
-        toast_html = toast_html,
+        open = if state.admin_sidebar_open { "sidebar-open" } else { "" }, expanded = state.admin_sidebar_open,
+        dashboard = esc(&app_url("/admin")), home = esc(&app_url("/")), articles = esc(&app_url("/admin/berita")),
+        logo = esc(&resolve_asset("/images/logo-haimrb.jpg")), user = esc(user), role = esc(role),
+        menu = icon("menu"), close = icon("close"), logout = icon("logout"), arrow = icon("arrow"),
     )
 }
 
 fn render_admin_dashboard(state: &AppState) -> String {
+    let published = state.published_articles();
     let total_views: u64 = state.db.articles.iter().map(|a| a.views).sum();
     let mut rows = String::new();
-    for art in state.published_articles().iter().take(8) {
-        rows.push_str(&format!(
-            r#"<tr>
-  <td style="padding:10px;font-weight:700;">{t}</td>
-  <td style="padding:10px;"><span class="badge-blue">{cat}</span></td>
-  <td style="padding:10px;">{views}</td>
-  <td style="padding:10px;">{author}</td>
-</tr>"#,
-            t = esc(&art.title),
-            cat = esc(&art.category_name),
-            views = format_views(art.views),
-            author = esc(&art.author_name),
-        ));
+    for art in published.iter().take(8) {
+        rows.push_str(&format!(r#"<tr><td><a class="dashboard-story" data-nav="/berita/{slug}" href="{href}"><img src="{image}" alt=""/><strong>{title}</strong></a></td><td><span class="badge-blue">{category}</span></td><td><span class="status-published">Terbit</span></td><td>{views}</td><td>{author}</td><td><button type="button" class="btn-outline" data-action="dashboard-edit" data-id="{id}">Edit</button></td></tr>"#,
+            slug = esc(&art.slug), href = esc(&app_url(&format!("/berita/{}", art.slug))), image = esc(&resolve_asset(&art.thumbnail)),
+            title = esc(&art.title), category = esc(&art.category_name), views = format_views(art.views), author = esc(&art.author_name), id = art.id));
     }
-
-    format!(
-        r#"
-<div class="page-banner" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-  <div>
-    <div style="font-size:10px;font-weight:900;color:#f5b700;text-transform:uppercase;">Ringkasan Redaksi</div>
-    <h1 style="font-size:22px;margin:4px 0;">Dashboard HAI Mr B.id — PT HAI Cirebon</h1>
-  </div>
-  <a data-nav="/admin/berita" href="{u_art}" class="btn-danger">+ Tulis Berita Baru</a>
-</div>
-
-<div class="kpi-grid">
-  <div class="kpi-card"><div style="font-size:11px;color:#64748b;font-weight:800;">TOTAL BERITA</div><div style="font-size:26px;font-weight:900;color:#082567;">{art_c}</div></div>
-  <div class="kpi-card red"><div style="font-size:11px;color:#64748b;font-weight:800;">TOTAL DIBACA</div><div style="font-size:26px;font-weight:900;color:#d9141d;">{views}</div></div>
-  <div class="kpi-card"><div style="font-size:11px;color:#64748b;font-weight:800;">RUBRIK / KATEGORI</div><div style="font-size:26px;font-weight:900;color:#082567;">{cat_c}</div></div>
-  <div class="kpi-card red"><div style="font-size:11px;color:#64748b;font-weight:800;">TIM REDAKSI &amp; VIDEO</div><div style="font-size:26px;font-weight:900;color:#d9141d;">{ed_c} / {vid_c}</div></div>
-</div>
-
-<div class="desk-card" style="padding:16px;overflow-x:auto;">
-  <h3 style="margin:0 0 12px;color:#082567;font-size:14px;">Berita Terbaru Terpublikasi</h3>
-  <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">
-    <thead><tr style="border-bottom:2px solid #d8e0ee;color:#64748b;"><th style="padding:8px;">Judul</th><th style="padding:8px;">Rubrik</th><th style="padding:8px;">Views</th><th style="padding:8px;">Reporter</th></tr></thead>
-    <tbody>{rows}</tbody>
-  </table>
-</div>"#,
-        u_art = esc(&app_url("/admin/berita")),
-        art_c = state.db.articles.len(),
-        views = format_views(total_views),
-        cat_c = state.db.categories.len(),
-        ed_c = state.db.editorial_team.len(),
-        vid_c = state.db.videos.len(),
-        rows = rows,
+    if rows.is_empty() { rows = r#"<tr><td colspan="6" class="empty-state">Belum ada berita terbit. Mulai dengan menulis berita pertama Anda.</td></tr>"#.into(); }
+    let mut stats = String::new();
+    for (label, value, symbol, note) in [
+        ("Total Berita", state.db.articles.len().to_string(), "news", "Semua artikel redaksi"),
+        ("Berita Terbit", published.len().to_string(), "eye", "Tersedia di portal publik"),
+        ("Total Pembaca", format_views(total_views), "chart", "Akumulasi pembacaan berita"),
+        ("Rubrik Berita", state.db.categories.len().to_string(), "tag", "Kanal liputan aktif"),
+    ] {
+        stats.push_str(&format!(r#"<div class="kpi-card"><div class="kpi-top"><span>{label}</span><span class="kpi-icon">{icon}</span></div><strong class="kpi-value">{value}</strong><span class="kpi-note">{note}</span></div>"#, icon = icon(symbol)));
+    }
+    let name = state.user.as_ref().map(|u| u.name.as_str()).unwrap_or("Redaksi");
+    format!(r#"
+<div class="admin-page-heading"><div><h1>Dashboard Editorial</h1><p>Selamat datang, {name}. Berikut ringkasan aktivitas redaksi Anda.</p></div><a class="btn-primary" data-nav="/admin/berita" href="{articles}">+ Tambah Berita</a></div>
+<div class="kpi-grid">{stats}</div>
+<div class="dashboard-grid"><section class="desk-card dashboard-table"><div class="admin-card-heading"><div><h2>Berita Terbaru</h2><p>Artikel terbaru yang telah dipublikasikan.</p></div><a data-nav="/admin/berita" href="{articles}">Kelola Berita →</a></div><div class="table-scroll"><table><thead><tr><th>Judul Berita</th><th>Kategori</th><th>Status</th><th>Dibaca</th><th>Penulis</th><th>Aksi</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<aside class="dashboard-aside"><section class="desk-card"><div class="admin-card-heading"><h2>Akses Cepat</h2></div><div class="quick-links"><a data-nav="/admin/berita" href="{articles}">{news} Tulis Berita Baru {arrow}</a><a data-nav="/admin/video" href="{videos}">{video} Kelola Video {arrow}</a><a data-nav="/admin/redaksi" href="{editorial}">{users} Tim Redaksi {arrow}</a><a data-nav="/admin/pengaturan" href="{settings}">{gear} Pengaturan Portal {arrow}</a></div></section><section class="desk-card editorial-info"><span class="eyebrow">Ruang Redaksi</span><h3>HAI Mr B.id</h3><p>PT. Haji Abdullah Iman Cirebon</p><div><span>Anggota redaksi</span><strong>{team_count}</strong></div><div><span>Video tersedia</span><strong>{video_count}</strong></div><div><span>Komentar pembaca</span><strong>{comment_count}</strong></div></section></aside></div>"#,
+        name = esc(name), articles = esc(&app_url("/admin/berita")), videos = esc(&app_url("/admin/video")),
+        editorial = esc(&app_url("/admin/redaksi")), settings = esc(&app_url("/admin/pengaturan")),
+        news = icon("news"), video = icon("video"), users = icon("users"), gear = icon("settings"), arrow = icon("arrow"),
+        team_count = state.db.editorial_team.len(), video_count = state.db.videos.len(), comment_count = state.db.comments.len(),
     )
+}
+
+fn render_admin_users(state: &AppState) -> String {
+    let mut rows = String::new();
+    for user in &state.db.users {
+        rows.push_str(&format!(r#"<tr><td><strong>{name}</strong></td><td>{email}</td><td><span class="badge-blue">{role}</span></td><td>{status}</td></tr>"#,
+            name = esc(&user.name), email = esc(&user.email), role = esc(&user.role), status = if user.status == "active" { "Aktif" } else { "Tidak aktif" }));
+    }
+    format!(r#"<section class="desk-card dashboard-table"><div class="admin-card-heading"><h2>Daftar Pengguna ({count})</h2><a data-nav="/admin/akun" href="{account}">Pengaturan Akun Saya →</a></div><div class="table-scroll"><table><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Status</th></tr></thead><tbody>{rows}</tbody></table></div></section>"#,
+        count = state.db.users.len(), account = esc(&app_url("/admin/akun")))
+}
+
+fn render_admin_pages() -> String {
+    let mut rows = String::new();
+    for (title, path) in [("Profil Perusahaan", "/profil"), ("Susunan Redaksi", "/redaksi"), ("Kode Etik Jurnalistik", "/kode-etik"),
+        ("Pedoman Media Siber", "/pedoman-media-siber"), ("Kebijakan Privasi", "/privacy-policy"), ("Disclaimer", "/disclaimer"), ("Dewan Pers", "/dewan-pers"), ("Kontak", "/kontak")] {
+        rows.push_str(&format!(r#"<tr><td><strong>{title}</strong></td><td><span class="status-published">Tersedia</span></td><td><a class="btn-outline" data-nav="{path}" href="{href}">Lihat Halaman →</a></td></tr>"#, href = esc(&app_url(path))));
+    }
+    format!(r#"<section class="desk-card dashboard-table"><div class="admin-card-heading"><h2>Halaman Informasi Portal</h2></div><div class="table-scroll"><table><thead><tr><th>Halaman</th><th>Status</th><th>Aksi</th></tr></thead><tbody>{rows}</tbody></table></div></section>"#)
 }
 
 fn render_admin_articles(state: &AppState) -> String {
@@ -264,18 +223,18 @@ fn render_admin_articles(state: &AppState) -> String {
     format!(
         r#"
 <div style="display:grid;grid-template-columns:1fr;gap:20px;">
-  <div class="desk-card" style="padding:18px;border-top:3px solid #d9141d;">
-    <h2 style="margin:0 0 12px;font-size:16px;color:#082567;">{heading}</h2>
+  <div class="desk-card" style="padding:18px;border-top:3px solid #c8102e;">
+    <h2 style="margin:0 0 12px;font-size:16px;color:#0f172a;">{heading}</h2>
     <form data-form="admin-article" style="display:grid;gap:10px;">
       <input type="text" id="art-title" class="form-input" required value="{e_title}" placeholder="Judul Berita *" />
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;">
         <select id="art-cat" class="form-select">{cat_opts}</select>
         <input type="text" id="art-author" class="form-input" value="{e_author}" placeholder="Nama Wartawan / Penulis" />
         <input type="text" id="art-thumb" class="form-input" value="{e_thumb}" placeholder="URL Foto Utama (/uploads/berita/...)" />
       </div>
       <div style="display:flex;gap:18px;font-size:12.5px;font-weight:800;">
         <label><input type="checkbox" id="art-featured" {feat_chk} /> Headline Utama</label>
-        <label style="color:#d9141d;"><input type="checkbox" id="art-breaking" {brk_chk} /> Breaking News</label>
+        <label style="color:#c8102e;"><input type="checkbox" id="art-breaking" {brk_chk} /> Breaking News</label>
       </div>
       <textarea id="art-excerpt" class="form-textarea" rows="2" placeholder="Ringkasan singkat...">{e_excerpt}</textarea>
       <textarea id="art-content" class="form-textarea" rows="5" placeholder="Isi berita lengkap (HTML atau paragraf biasa)...">{e_content}</textarea>
@@ -288,7 +247,7 @@ fn render_admin_articles(state: &AppState) -> String {
   </div>
 
   <div class="desk-card" style="padding:16px;">
-    <h3 style="margin:0 0 10px;color:#082567;">Daftar Berita ({count})</h3>
+    <h3 style="margin:0 0 10px;color:#0f172a;">Daftar Berita ({count})</h3>
     {list_html}
   </div>
 </div>"#,
@@ -330,7 +289,7 @@ fn render_admin_categories(state: &AppState) -> String {
     format!(
         r#"
 <div class="desk-card" style="padding:18px;margin-bottom:16px;">
-  <h2 style="margin:0 0 10px;font-size:16px;color:#082567;">+ Tambah Rubrik Baru</h2>
+  <h2 style="margin:0 0 10px;font-size:16px;color:#0f172a;">+ Tambah Rubrik Baru</h2>
   <form data-form="admin-category" style="display:grid;gap:10px;max-width:520px;">
     <input type="text" id="cat-name" class="form-input" required placeholder="Nama Rubrik *" />
     <input type="text" id="cat-slug" class="form-input" placeholder="Slug (otomatis jika kosong)" />
@@ -360,7 +319,7 @@ fn render_admin_videos(state: &AppState) -> String {
     format!(
         r#"
 <div class="desk-card" style="padding:18px;margin-bottom:16px;">
-  <h2 style="margin:0 0 10px;font-size:16px;color:#082567;">+ Tambah Berita Video / MP4</h2>
+  <h2 style="margin:0 0 10px;font-size:16px;color:#0f172a;">+ Tambah Berita Video / MP4</h2>
   <form data-form="admin-video" style="display:grid;gap:10px;max-width:560px;">
     <input type="text" id="vid-title" class="form-input" required placeholder="Judul Video *" />
     <input type="text" id="vid-yt" class="form-input" placeholder="URL YouTube (opsional)" />
@@ -380,7 +339,7 @@ fn render_admin_editorial(state: &AppState) -> String {
     for m in state.sorted_editorial() {
         rows.push_str(&format!(
             r#"<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eef2f7;">
-  <div><span class="badge-blue">{div}</span> <strong>{name}</strong> — <span style="color:#d9141d;font-weight:700;">{pos}</span></div>
+  <div><span class="badge-blue">{div}</span> <strong>{name}</strong> — <span style="color:#c8102e;font-weight:700;">{pos}</span></div>
   <button type="button" class="btn-sm-red" data-admin-del-ed="{id}">Hapus</button>
 </div>"#,
             div = esc(&m.division),
@@ -392,7 +351,7 @@ fn render_admin_editorial(state: &AppState) -> String {
     format!(
         r#"
 <div class="desk-card" style="padding:18px;margin-bottom:16px;">
-  <h2 style="margin:0 0 10px;font-size:16px;color:#082567;">+ Tambah Anggota Redaksi</h2>
+  <h2 style="margin:0 0 10px;font-size:16px;color:#0f172a;">+ Tambah Anggota Redaksi</h2>
   <form data-form="admin-editorial" style="display:grid;gap:10px;max-width:560px;">
     <input type="text" id="ed-name" class="form-input" required placeholder="Nama Lengkap *" />
     <input type="text" id="ed-pos" class="form-input" required placeholder="Jabatan *" />
@@ -443,7 +402,7 @@ fn render_admin_ads(state: &AppState) -> String {
     format!(
         r#"
 <div class="desk-card" style="padding:18px;margin-bottom:16px;">
-  <h2 style="margin:0 0 10px;font-size:16px;color:#082567;">+ Tambah Slot Iklan</h2>
+  <h2 style="margin:0 0 10px;font-size:16px;color:#0f172a;">+ Tambah Slot Iklan</h2>
   <form data-form="admin-ad" style="display:grid;gap:10px;max-width:560px;">
     <input type="text" id="ad-title" class="form-input" required placeholder="Judul Iklan *" />
     <select id="ad-pos" class="form-select">
@@ -470,7 +429,7 @@ fn render_admin_account(state: &AppState) -> String {
     format!(
         r#"
 <div class="desk-card" style="padding:20px;max-width:520px;">
-  <h2 style="margin:0 0 12px;color:#082567;">🔑 Ganti Email &amp; Kata Sandi Admin</h2>
+  <h2 style="margin:0 0 12px;color:#0f172a;">🔑 Ganti Email &amp; Kata Sandi Admin</h2>
   <form data-form="admin-account" style="display:grid;gap:10px;">
     <input type="text" id="acc-name" class="form-input" required value="{name}" placeholder="Nama Tampilan" />
     <input type="email" id="acc-email" class="form-input" required value="{email}" placeholder="Email Login" />
@@ -489,14 +448,14 @@ fn render_admin_settings(state: &AppState) -> String {
     format!(
         r#"
 <div class="desk-card" style="padding:20px;max-width:780px;margin-bottom:18px;">
-  <h2 style="margin:0 0 12px;color:#082567;">⚙ Pengaturan Portal &amp; Legalitas PT HAI Cirebon</h2>
+  <h2 style="margin:0 0 12px;color:#0f172a;">⚙ Pengaturan Portal &amp; Legalitas PT HAI Cirebon</h2>
   <form data-form="admin-settings" style="display:grid;gap:10px;">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <input type="text" id="set-title" class="form-input" value="{title}" placeholder="Nama Portal" />
       <input type="text" id="set-tagline" class="form-input" value="{tagline}" placeholder="Tagline" />
       <input type="text" id="set-company" class="form-input" value="{company}" placeholder="Nama Perusahaan" />
       <input type="text" id="set-email" class="form-input" value="{email}" placeholder="Email Redaksi" />
-      <input type="text" id="set-hotline" class="form-input" value="{hotline}" placeholder="Hotline" />
+      <label class="setting-field" for="set-leader">Pemimpin Perusahaan / Redaksi<input type="text" id="set-leader" class="form-input" value="{leader}" required /></label>
       <input type="text" id="set-ahu" class="form-input" value="{ahu}" placeholder="Nomor AHU" />
       <input type="text" id="set-npwp" class="form-input" value="{npwp}" placeholder="NPWP" />
       <input type="text" id="set-nib" class="form-input" value="{nib}" placeholder="NIB" />
@@ -507,14 +466,16 @@ fn render_admin_settings(state: &AppState) -> String {
       <input type="text" id="set-tt" class="form-input" value="{tt}" placeholder="TikTok URL" />
       <input type="text" id="set-tw" class="form-input" value="{tw}" placeholder="X (Twitter) URL" />
     </div>
-    <textarea id="set-addr" class="form-textarea" rows="2" placeholder="Alamat Redaksi">{addr}</textarea>
+    <div class="settings-contact-grid"><label class="setting-field" for="set-wa1">Hotline / WhatsApp Utama<input type="tel" id="set-wa1" class="form-input" value="{wa1}" required /></label><label class="setting-field" for="set-wa2">WhatsApp 2<input type="tel" id="set-wa2" class="form-input" value="{wa2}" /></label><label class="setting-field" for="set-wa3">WhatsApp 3<input type="tel" id="set-wa3" class="form-input" value="{wa3}" /></label></div>
+    <label class="setting-field" for="set-bumper">Video Profil / Bumper (URL MP4)<input type="text" id="set-bumper" class="form-input" value="{bumper}" required /></label>
+    <label class="setting-field" for="set-addr">Alamat Redaksi<textarea id="set-addr" class="form-textarea" rows="2">{addr}</textarea></label>
     <button type="submit" class="btn-primary">Simpan Pengaturan</button>
   </form>
 </div>
 
-<div class="desk-card" style="padding:18px;max-width:780px;border-top:3px solid #d9141d;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+<div class="desk-card" style="padding:18px;max-width:780px;border-top:3px solid #c8102e;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
   <div>
-    <strong style="color:#d9141d;">Manajemen Data Portal Lokal</strong>
+    <strong style="color:#c8102e;">Manajemen Data Portal Lokal</strong>
     <div style="font-size:12px;color:#64748b;">Kosongkan seluruh artikel untuk upload dari awal, atau pulihkan data awal HAI Mr B.id.</div>
   </div>
   <div style="display:flex;gap:8px;">
@@ -526,7 +487,8 @@ fn render_admin_settings(state: &AppState) -> String {
         tagline = esc(&s.site_tagline),
         company = esc(&s.company_name),
         email = esc(&s.redaksi_email),
-        hotline = esc(&s.hotline_phone),
+        leader = esc(&s.leader_name), wa1 = esc(&crate::store::local_phone(&s.whatsapp_number)), wa2 = esc(&crate::store::local_phone(&s.whatsapp_number_2)), wa3 = esc(&crate::store::local_phone(&s.whatsapp_number_3)),
+        bumper = esc(&s.bumper_video_url),
         ahu = esc(&s.company_ahu),
         npwp = esc(&s.company_npwp),
         nib = esc(&s.company_nib),

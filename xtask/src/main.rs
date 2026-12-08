@@ -1,5 +1,6 @@
 use serde_json::Value;
 use std::fs;
+use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
@@ -50,6 +51,11 @@ fn xml_escape(s: &str) -> String {
 fn build_spa_html(page_title: &str, page_desc: &str) -> String {
     let title = xml_escape(page_title);
     let desc = xml_escape(page_desc);
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
+    for asset in ["portal.css", "haimrb_wasm.js", "haimrb_wasm_bg.wasm"] {
+        fs::read(workspace_root().join("dist/assets").join(asset)).expect("read built asset").hash(&mut hasher);
+    }
+    let asset_version = format!("{:x}", hasher.finish());
     format!(
         r##"<!DOCTYPE html>
 <html lang="id">
@@ -58,14 +64,14 @@ fn build_spa_html(page_title: &str, page_desc: &str) -> String {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content="{desc}" />
-  <meta name="theme-color" content="#0A2463" />
+  <meta name="theme-color" content="#0B0F19" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{desc}" />
   <meta property="og:site_name" content="HAI Mr B.id" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Merriweather:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
   <style>
     html,body{{margin:0;padding:0;background:#F1F5F9;color:#0F172A;font-family:'Inter',system-ui,-apple-system,sans-serif}}
   </style>
@@ -104,7 +110,7 @@ fn build_spa_html(page_title: &str, page_desc: &str) -> String {
         if (seg) return "/" + seg + "/";
       }}
       const lower = path.toLowerCase();
-      for (const prefix of ["/hai%20mr%20b.id", "/hai mr b.id", "/haimrb.id"]) {{
+      for (const prefix of ["/hai%20mr%20b.id", "/hai mr b.id", "/haimrb.id", "/hai"]) {{
         if (lower === prefix || lower.startsWith(prefix + "/")) {{
           return path.slice(0, prefix.length) + "/";
         }}
@@ -112,9 +118,10 @@ fn build_spa_html(page_title: &str, page_desc: &str) -> String {
       return "/";
     }}
     const base = detectBase();
+    const assetVersion = "{asset_version}";
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = base + "assets/portal.css";
+    css.href = base + "assets/portal.css?v=" + assetVersion;
     document.head.appendChild(css);
 
     const ico = document.createElement("link");
@@ -124,8 +131,8 @@ fn build_spa_html(page_title: &str, page_desc: &str) -> String {
     document.head.appendChild(ico);
 
     try {{
-      const wasmMod = await import(base + "assets/haimrb_wasm.js");
-      await wasmMod.default(base + "assets/haimrb_wasm_bg.wasm");
+      const wasmMod = await import(base + "assets/haimrb_wasm.js?v=" + assetVersion);
+      await wasmMod.default(base + "assets/haimrb_wasm_bg.wasm?v=" + assetVersion);
     }} catch (err) {{
       const app = document.getElementById("app");
       if (app) {{
@@ -399,11 +406,11 @@ fn main() {
     run_checked(&mut wb_cmd, "wasm-bindgen");
 
     println!("[xtask] 3/5 Copying CSS, media assets, and static config...");
-    fs::copy(
-        root.join("static").join("styles").join("portal.css"),
-        dist.join("assets").join("portal.css"),
-    )
-    .expect("copy portal.css");
+    let styles = root.join("static").join("styles");
+    let css = format!("{}\n{}\n{}", fs::read_to_string(styles.join("portal.css")).expect("read base styles"),
+        fs::read_to_string(styles.join("editorial.css")).expect("read editorial theme"),
+        fs::read_to_string(styles.join("profile.css")).expect("read profile theme"));
+    fs::write(dist.join("assets").join("portal.css"), css).expect("write portal.css");
 
     for media_dir in ["images", "videos", "uploads"] {
         copy_dir_recursive(&root.join(media_dir), &dist.join(media_dir));

@@ -39,15 +39,15 @@ pub fn render_search(state: &AppState, q: &str, cat: &str) -> String {
     format!(
         r#"
 <div class="container main-wrap">
-  <div class="desk-card" style="padding:20px;border-top:4px solid #0b3c9d;margin-bottom:20px;">
-    <h1 style="margin:0 0 12px;font-size:20px;color:#082567;">🔍 Pencarian Berita HAI Mr B.id</h1>
+  <div class="desk-card" style="padding:20px;border-top:4px solid #c8102e;margin-bottom:20px;">
+    <h1 style="margin:0 0 12px;font-size:20px;color:#0f172a;">🔍 Pencarian Berita HAI Mr B.id</h1>
     <form data-form="page-search" style="display:flex;flex-wrap:wrap;gap:10px;">
       <input type="text" id="pg-search-q" class="form-input" style="flex:1;min-width:220px;" value="{q}" placeholder="Masukkan kata kunci peristiwa, tokoh, atau daerah..." />
       <select id="pg-search-cat" class="form-select" style="width:190px;">{cat_opts}</select>
       <button type="submit" class="btn-primary">Cari Berita</button>
     </form>
     <div style="font-size:12px;color:#64748b;margin-top:10px;">
-      Menampilkan <strong style="color:#082567;">{count}</strong> hasil berita.
+      Menampilkan <strong style="color:#0f172a;">{count}</strong> hasil berita.
     </div>
   </div>
   <div class="cards-grid-3">{cards}</div>

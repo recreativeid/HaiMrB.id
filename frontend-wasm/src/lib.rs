@@ -7,7 +7,7 @@ use crate::models::{Ad, Article, Category, EditorialMember, Video};
 use crate::router::Route;
 use crate::store::{
     app_url, extract_youtube_id, next_ad_id, next_article_id, next_cat_id, next_editorial_id,
-    next_video_id, now_iso, slugify, unused_user_check, upsert_category_ref, AppState,
+    next_video_id, now_iso, resolve_asset, slugify, unused_user_check, upsert_category_ref, AppState,
 };
 use std::cell::RefCell;
 use wasm_bindgen::prelude::*;
@@ -18,6 +18,8 @@ use web_sys::{
 
 thread_local! {
     static APP: RefCell<Option<AppState>> = const { RefCell::new(None) };
+    // Navigation can remove a player while its play() promise is still pending.
+    static PLAYBACK_REJECTION: Closure<dyn FnMut(JsValue)> = Closure::new(|_: JsValue| {});
 }
 
 #[wasm_bindgen(start)]
@@ -83,7 +85,33 @@ fn render() {
     let doc = document();
     doc.set_title(&title);
     if let Some(root) = doc.get_element_by_id("app") {
+        let playback = doc.query_selector("video[data-profile-video]").ok().flatten()
+            .and_then(|el| el.dyn_into::<web_sys::HtmlMediaElement>().ok())
+            .map(|video| (video.get_attribute("src").unwrap_or_default(), video.current_time(), video.muted(), video.paused()));
         root.set_inner_html(&html);
+        if let Some((source, time, muted, paused)) = playback {
+            if let Some(video) = doc.query_selector("video[data-profile-video]").ok().flatten()
+                .and_then(|el| el.dyn_into::<web_sys::HtmlMediaElement>().ok()) {
+                if video.get_attribute("src").as_deref() == Some(source.as_str()) {
+                    video.set_muted(muted);
+                    if paused { let _ = video.pause(); }
+                    // Seeking before metadata arrives can be reset by the browser.
+                    let restored = video.clone();
+                    let on_metadata = Closure::once_into_js(move |_event: Event| {
+                        restored.set_current_time(time);
+                        restored.set_muted(muted);
+                        if paused {
+                            let _ = restored.pause();
+                        } else if let Ok(promise) = restored.play() {
+                            PLAYBACK_REJECTION.with(|handler| { let _ = promise.catch(handler); });
+                        }
+                    });
+                    let options = web_sys::AddEventListenerOptions::new();
+                    options.set_once(true);
+                    let _ = video.add_event_listener_with_callback_and_add_event_listener_options("loadedmetadata", on_metadata.unchecked_ref(), &options);
+                }
+            }
+        }
     }
 }
 
@@ -104,6 +132,7 @@ fn navigate(path: &str) {
         let st = b.as_mut().unwrap();
         st.mega_open = false;
         st.drawer_open = false;
+        st.admin_sidebar_open = false;
         st.bookmarks_open = false;
         st.search_modal_open = false;
         st.video_modal = None;
@@ -160,6 +189,22 @@ fn find_attr_target(start: &Element, attr: &str) -> Option<(Element, String)> {
 fn attach_listeners() {
     let win = web_sys::window().unwrap();
     let doc = document();
+
+    // Keep missing article/video images from leaving empty cards.
+    let image_error = Closure::<dyn FnMut(Event)>::new(move |event: Event| {
+        if let Some(image) = event.target().and_then(|t| t.dyn_into::<Element>().ok()) {
+            if image.tag_name() == "IMG" {
+                let fallback = resolve_asset("/images/logo-haimrb.jpg");
+                if image.get_attribute("src").as_deref() != Some(fallback.as_str()) {
+                    let _ = image.set_attribute("src", &fallback);
+                    let class = image.get_attribute("class").unwrap_or_default();
+                    let _ = image.set_attribute("class", &format!("{} image-fallback", class));
+                }
+            }
+        }
+    });
+    let _ = doc.add_event_listener_with_callback_and_bool("error", image_error.as_ref().unchecked_ref(), true);
+    image_error.forget();
 
     // Popstate
     let pop_cb = Closure::<dyn FnMut(Event)>::new(move |_e: Event| {
@@ -365,6 +410,44 @@ fn attach_listeners() {
 
         if let Some((el, action)) = find_attr_target(&target, "data-action") {
             match action.as_str() {
+                "toggle-password" => {
+                    if let Some(input) = document().get_element_by_id("login-pass") {
+                        let visible = input.get_attribute("type").as_deref() == Some("password");
+                        let _ = input.set_attribute("type", if visible { "text" } else { "password" });
+                        let _ = el.set_attribute("aria-label", if visible { "Sembunyikan kata sandi" } else { "Tampilkan kata sandi" });
+                        let _ = el.set_attribute("aria-pressed", if visible { "true" } else { "false" });
+                    }
+                }
+                "toggle-admin-sidebar" => {
+                    APP.with(|cell| {
+                        let mut b = cell.borrow_mut();
+                        let st = b.as_mut().unwrap();
+                        st.admin_sidebar_open = !st.admin_sidebar_open;
+                        // Toggle the shell directly so an in-progress editor form keeps its values.
+                        if let Ok(Some(shell)) = document().query_selector(".admin-shell") {
+                            let _ = shell.set_attribute("class", if st.admin_sidebar_open { "admin-shell sidebar-open" } else { "admin-shell" });
+                        }
+                        if let Ok(Some(button)) = document().query_selector(".admin-menu-toggle") {
+                            let _ = button.set_attribute("aria-expanded", if st.admin_sidebar_open { "true" } else { "false" });
+                        }
+                    });
+                }
+                "dashboard-edit" => {
+                    let id = el.get_attribute("data-id").and_then(|v| v.parse::<u64>().ok());
+                    APP.with(|cell| cell.borrow_mut().as_mut().unwrap().admin_edit_article_id = id);
+                    navigate("/admin/berita");
+                }
+                "hero-prev" | "hero-next" => {
+                    APP.with(|cell| {
+                        let mut b = cell.borrow_mut();
+                        let st = b.as_mut().unwrap();
+                        let count = st.hero_slides().len();
+                        if count > 0 {
+                            st.hero_index = if action == "hero-prev" { (st.hero_index + count - 1) % count } else { (st.hero_index + 1) % count };
+                        }
+                    });
+                    render();
+                }
                 "open-bumper" => {
                     APP.with(|cell| {
                         let mut b = cell.borrow_mut();
@@ -814,7 +897,12 @@ fn attach_listeners() {
                     st.db.settings.site_tagline = val_of("set-tagline");
                     st.db.settings.company_name = val_of("set-company");
                     st.db.settings.redaksi_email = val_of("set-email");
-                    st.db.settings.hotline_phone = val_of("set-hotline");
+                    st.db.settings.leader_name = val_of("set-leader");
+                    st.db.settings.whatsapp_number = store::normalize_whatsapp(&val_of("set-wa1"));
+                    st.db.settings.whatsapp_number_2 = store::normalize_whatsapp(&val_of("set-wa2"));
+                    st.db.settings.whatsapp_number_3 = store::normalize_whatsapp(&val_of("set-wa3"));
+                    st.db.settings.hotline_phone = [&st.db.settings.whatsapp_number, &st.db.settings.whatsapp_number_2, &st.db.settings.whatsapp_number_3].iter().filter(|n| !n.is_empty()).map(|n| store::local_phone(n)).collect::<Vec<_>>().join(" / ");
+                    st.db.settings.bumper_video_url = val_of("set-bumper").trim().to_string();
                     st.db.settings.company_ahu = val_of("set-ahu");
                     st.db.settings.company_npwp = val_of("set-npwp");
                     st.db.settings.company_nib = val_of("set-nib");

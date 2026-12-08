@@ -19,6 +19,8 @@ features = [
   "Document",
   "Element",
   "HtmlElement",
+  "HtmlMediaElement",
+  "AddEventListenerOptions",
   "HtmlInputElement",
   "HtmlSelectElement",
   "HtmlTextAreaElement",

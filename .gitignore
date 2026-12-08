@@ -20,3 +20,8 @@ desktop.ini
 .codegraph/
 .vercel
 .env*
+
+# Local reference and build/preview tools
+/.reference-japokeh/
+/.tools/
+/.preview/

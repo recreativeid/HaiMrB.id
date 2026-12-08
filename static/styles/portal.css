@@ -1,18 +1,18 @@
 :root {
-  --blue-deep: #04153b;
-  --blue-dark: #082567;
-  --blue-royal: #0b3c9d;
-  --blue-mid: #1654cc;
-  --blue-ice: #edf3ff;
-  --red-deep: #9e0b12;
-  --red-dark: #b50b13;
-  --red-signal: #d9141d;
+  --blue-deep: #0b0f19;
+  --blue-dark: #0f172a;
+  --blue-royal: #c8102e;
+  --blue-mid: #991b1b;
+  --blue-ice: #fff1f2;
+  --red-deep: #991b1b;
+  --red-dark: #991b1b;
+  --red-signal: #c8102e;
   --red-tint: #fff1f2;
-  --gold-accent: #f5b700;
+  --gold-accent: #e2e8f0;
   --ink: #0f172a;
   --muted: #475569;
   --subtle: #64748b;
-  --border: #d8e0ee;
+  --border: #e2e8f0;
   --paper: #ffffff;
   --canvas: #f1f5f9;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -194,7 +194,7 @@ html, body {
   position: sticky;
   top: 0;
   z-index: 45;
-  box-shadow: 0 3px 14px rgba(8, 37, 103, 0.08);
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.08);
 }
 
 .masthead {
@@ -255,7 +255,7 @@ html, body {
 }
 
 .brand-dotid {
-  color: #f5b700;
+  color: #e2e8f0;
 }
 
 .brand-sub {
@@ -431,9 +431,9 @@ html, body {
   font-weight: 900;
 }
 
-.soc-yt { background: #d9141d; }
+.soc-yt { background: #c8102e; }
 .soc-ig { background: #c13584; }
-.soc-fb { background: #0b3c9d; }
+.soc-fb { background: #c8102e; }
 .soc-tt { background: #111827; }
 .soc-x { background: #1e293b; }
 
@@ -596,7 +596,7 @@ html, body {
 
 .sub-pill.feat-blue {
   background: #ffffff;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #e2e8f0;
   color: var(--blue-royal);
   font-weight: 600;
 }
@@ -610,7 +610,7 @@ html, body {
 .mega-menu {
   background: #ffffff;
   border-bottom: 4px solid var(--blue-royal);
-  box-shadow: 0 20px 45px rgba(8, 37, 103, 0.2);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
   padding: 20px 0 24px;
 }
 
@@ -812,7 +812,7 @@ html, body {
 .lead-photo-wrap {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: #04153b;
+  background: #0b0f19;
   overflow: hidden;
 }
 
@@ -997,7 +997,7 @@ html, body {
 
 /* Right Rail: TV Bumper Monitor + Duotone Popular */
 .tv-monitor {
-  background: #04153b;
+  background: #0b0f19;
   border: 2px solid var(--blue-royal);
   border-radius: 6px;
   overflow: hidden;
@@ -1013,7 +1013,7 @@ html, body {
 
 .tv-bar {
   padding: 8px 10px;
-  background: #082567;
+  background: #0f172a;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1255,7 +1255,7 @@ html, body {
   border-radius: 6px;
   border-top: 4px solid var(--red-signal);
   padding: 16px;
-  box-shadow: 0 6px 18px rgba(8, 37, 103, 0.16);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
 }
 
 .press-box-header {
@@ -1294,7 +1294,7 @@ html, body {
   margin-top: 26px;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 10px 28px rgba(8, 37, 103, 0.14);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
 }
 
 @media (min-width: 1024px) {
@@ -1537,7 +1537,7 @@ html, body {
 .ad-banner-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(8, 37, 103, 0.92), rgba(217, 20, 29, 0.45));
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.92), rgba(217, 20, 29, 0.45));
   display: flex;
   align-items: center;
   padding: 16px 22px;
@@ -1861,7 +1861,7 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(4, 21, 59, 0.82);
+  background: rgba(15, 23, 42, 0.82);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1882,7 +1882,7 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(4, 21, 59, 0.72);
+  background: rgba(15, 23, 42, 0.72);
   display: flex;
 }
 
@@ -2144,7 +2144,7 @@ html, body {
 .jp-hero-grad {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 37, 103, 0.05) 20%, rgba(4, 21, 59, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 20%, rgba(15, 23, 42, 0.92) 100%);
 }
 
 .jp-hero-content {

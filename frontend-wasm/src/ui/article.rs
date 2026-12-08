@@ -34,9 +34,9 @@ pub fn render_article(state: &AppState, slug: &str) -> String {
     for cm in &comments {
         cm_html.push_str(&format!(
             r#"
-<div style="border:1px solid #d8e0ee;border-left:3px solid #0b3c9d;border-radius:4px;padding:12px;margin-bottom:10px;background:#f8fafc;">
+<div style="border:1px solid #e2e8f0;border-left:3px solid #c8102e;border-radius:4px;padding:12px;margin-bottom:10px;background:#f8fafc;">
   <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
-    <strong style="color:#082567;">{name}</strong>
+    <strong style="color:#0f172a;">{name}</strong>
     <span style="color:#64748b;font-size:11px;">{dt}</span>
   </div>
   <p style="margin:0;font-size:13px;color:#334155;">{txt}</p>
@@ -54,7 +54,7 @@ pub fn render_article(state: &AppState, slug: &str) -> String {
     for t in &art.tags {
         let qhref = app_url(&format!("/cari?q={}", t));
         tags_html.push_str(&format!(
-            r#"<a data-nav="/cari?q={t}" href="{href}" style="background:#edf3ff;color:#082567;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:800;border:1px solid #bfdbfe;">#{t}</a>"#,
+            r#"<a data-nav="/cari?q={t}" href="{href}" style="background:#fff1f2;color:#0f172a;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:800;border:1px solid #e2e8f0;">#{t}</a>"#,
             t = esc(t),
             href = esc(&qhref),
         ));
@@ -123,13 +123,13 @@ pub fn render_article(state: &AppState, slug: &str) -> String {
 
       <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#475569;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">
         <span>🗓 {dt} ({wib})</span>
-        <span style="color:#d9141d;font-weight:800;">⏱ {rt}</span>
+        <span style="color:#c8102e;font-weight:800;">⏱ {rt}</span>
         <span>👁 {views} dibaca</span>
       </div>
 
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e2e8f0;margin-bottom:16px;">
         <div style="font-size:12px;">
-          <strong style="color:#082567;display:block;">{author}</strong>
+          <strong style="color:#0f172a;display:block;">{author}</strong>
           <span style="color:#64748b;">Redaksi HAI Mr B.id ({role}) {ed}</span>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -153,9 +153,9 @@ pub fn render_article(state: &AppState, slug: &str) -> String {
         {tags_html}
       </div>
 
-      <section style="margin-top:26px;padding-top:20px;border-top:2px solid #0b3c9d;">
-        <h3 style="margin:0 0 12px;color:#082567;font-size:15px;text-transform:uppercase;">💬 Komentar Pembaca ({cm_count})</h3>
-        <form data-form="comment" data-slug="{slug}" style="background:#f2f5fa;padding:14px;border-radius:6px;border:1px solid #d8e0ee;margin-bottom:16px;">
+      <section style="margin-top:26px;padding-top:20px;border-top:2px solid #c8102e;">
+        <h3 style="margin:0 0 12px;color:#0f172a;font-size:15px;text-transform:uppercase;">💬 Komentar Pembaca ({cm_count})</h3>
+        <form data-form="comment" data-slug="{slug}" style="background:#f2f5fa;padding:14px;border-radius:6px;border:1px solid #e2e8f0;margin-bottom:16px;">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
             <input type="text" id="cm-name" class="form-input" required placeholder="Nama Anda *" />
             <input type="email" id="cm-email" class="form-input" placeholder="Email (opsional)" />
@@ -175,8 +175,8 @@ pub fn render_article(state: &AppState, slug: &str) -> String {
         <div class="desk-card-head"><span>🔥 Berita Populer</span></div>
         <div class="pop-list">{pop_html}</div>
       </div>
-      <div class="desk-card" style="padding:14px;border-top:3px solid #d9141d;">
-        <strong style="font-size:13px;text-transform:uppercase;color:#082567;display:block;margin-bottom:8px;">Berita Terkait</strong>
+      <div class="desk-card" style="padding:14px;border-top:3px solid #c8102e;">
+        <strong style="font-size:13px;text-transform:uppercase;color:#0f172a;display:block;margin-bottom:8px;">Berita Terkait</strong>
         {rel_html}
       </div>
     </aside>

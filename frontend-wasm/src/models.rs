@@ -254,6 +254,8 @@ pub struct Settings {
     #[serde(default)]
     pub whatsapp_number_2: String,
     #[serde(default)]
+    pub whatsapp_number_3: String,
+    #[serde(default)]
     pub redaksi_email: String,
     #[serde(default)]
     pub office_address: String,

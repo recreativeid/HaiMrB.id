@@ -69,7 +69,7 @@ pub fn render_index_news(state: &AppState, cat: &str, q: &str, date: &str) -> St
         r#"
 <div class="container main-wrap">
   <div class="page-banner">
-    <div style="font-size:11px;font-weight:900;color:#f5b700;text-transform:uppercase;">Arsip Publikasi HAI Mr B.id</div>
+    <div style="font-size:11px;font-weight:900;color:#e2e8f0;text-transform:uppercase;">Arsip Publikasi HAI Mr B.id</div>
     <h1>INDEKS BERITA ({count} Artikel)</h1>
     <p style="margin:0;font-size:13px;color:#dbeafe;">Telusuri seluruh arsip berita terbit berdasarkan tanggal, rubrikasi, dan kata kunci.</p>
   </div>

@@ -7,6 +7,8 @@ use js_sys::Date;
 
 const SEED_JSON: &str = include_str!("../../data/seedData.json");
 const STORE_KEY: &str = "haimrb_live_store_v2";
+const PROFILE_REVISION_KEY: &str = "haimrb_profile_revision";
+const PROFILE_REVISION: &str = "20261208-order-profile-v1";
 const BOOKMARKS_KEY: &str = "haimrb_bookmarks";
 const TOKEN_KEY: &str = "haimrb_token";
 const EXPIRES_KEY: &str = "haimrb_expires_at";
@@ -31,6 +33,7 @@ pub struct AppState {
     pub article_font_px: u32,
     pub mega_open: bool,
     pub drawer_open: bool,
+    pub admin_sidebar_open: bool,
     pub bookmarks_open: bool,
     pub search_modal_open: bool,
     pub video_modal: Option<Video>,
@@ -62,6 +65,7 @@ impl AppState {
             article_font_px: 16,
             mega_open: false,
             drawer_open: false,
+            admin_sidebar_open: false,
             bookmarks_open: false,
             search_modal_open: false,
             video_modal: None,
@@ -304,10 +308,11 @@ impl AppState {
     }
 
     pub fn official_bumper_video(&self) -> Video {
-        self.db
+        let mut video = self.db
             .videos
             .iter()
-            .find(|v| v.is_official_bumper || !v.video_url.is_empty())
+            .find(|v| v.is_official_bumper)
+            .or_else(|| self.db.videos.iter().find(|v| !v.video_url.is_empty()))
             .cloned()
             .unwrap_or_else(|| Video {
                 id: 1,
@@ -323,7 +328,13 @@ impl AppState {
                 is_official_bumper: true,
                 is_active: true,
                 created_at: String::new(),
-            })
+            });
+        if !self.db.settings.bumper_video_url.trim().is_empty() {
+            video.video_url = self.db.settings.bumper_video_url.clone();
+        }
+        if video.video_url.trim().is_empty() { video.video_url = "/videos/bumper-official.mp4".into(); }
+        if video.thumbnail.is_empty() { video.thumbnail = "/images/logo-haimrb.jpg".into(); }
+        video
     }
 
     pub fn active_ads(&self, position: &str) -> Vec<Ad> {
@@ -359,6 +370,15 @@ impl AppState {
     }
 }
 
+pub fn normalize_whatsapp(raw: &str) -> String {
+    let digits: String = raw.chars().filter(|c| c.is_ascii_digit()).collect();
+    if let Some(rest) = digits.strip_prefix('0') { format!("62{}", rest) } else { digits }
+}
+
+pub fn local_phone(number: &str) -> String {
+    number.strip_prefix("62").map(|n| format!("0{}", n)).unwrap_or_else(|| number.to_string())
+}
+
 fn get_storage() -> Option<web_sys::Storage> {
     web_sys::window()?.local_storage().ok()?
 }
@@ -366,8 +386,22 @@ fn get_storage() -> Option<web_sys::Storage> {
 fn load_store() -> SeedDatabase {
     if let Some(storage) = get_storage() {
         if let Ok(Some(raw)) = storage.get_item(STORE_KEY) {
-            if let Ok(parsed) = serde_json::from_str::<SeedDatabase>(&raw) {
+            if let Ok(mut parsed) = serde_json::from_str::<SeedDatabase>(&raw) {
                 if !parsed.categories.is_empty() {
+                    if storage.get_item(PROFILE_REVISION_KEY).ok().flatten().as_deref() != Some(PROFILE_REVISION) {
+                        // Update the supplied contact brief once; keep articles, accounts, and custom settings.
+                        if parsed.settings.whatsapp_number_3.is_empty() {
+                            parsed.settings.whatsapp_number_3 = "628891256242".into();
+                        }
+                        if ["0813-8839-049 / 0898-1256-242", "08138839049 / 08981256242"].contains(&parsed.settings.hotline_phone.as_str()) {
+                            parsed.settings.hotline_phone = "08138839049 / 08981256242 / 08891256242".into();
+                        }
+                        if parsed.settings.office_address == "Jl. Blok V RT.003 RW.012 Desa Gegesik Kidul, Kecamatan Gegesik, Kabupaten Cirebon 45164" {
+                            parsed.settings.office_address = "Jl. Blok V RT.003 RW.012 Desa Gegesik Kidul Kecamatan Gegesik Kabupaten Cirebon 45164".into();
+                        }
+                        if let Ok(updated) = serde_json::to_string(&parsed) { let _ = storage.set_item(STORE_KEY, &updated); }
+                        let _ = storage.set_item(PROFILE_REVISION_KEY, PROFILE_REVISION);
+                    }
                     return parsed;
                 }
             }
@@ -377,6 +411,7 @@ fn load_store() -> SeedDatabase {
     if let Some(storage) = get_storage() {
         if let Ok(json) = serde_json::to_string(&seed) {
             let _ = storage.set_item(STORE_KEY, &json);
+            let _ = storage.set_item(PROFILE_REVISION_KEY, PROFILE_REVISION);
         }
     }
     seed
@@ -436,7 +471,7 @@ pub fn runtime_base() -> String {
             }
         }
         let lower = path.to_lowercase();
-        for prefix in ["/hai%20mr%20b.id", "/hai mr b.id", "/haimrb.id"] {
+        for prefix in ["/hai%20mr%20b.id", "/hai mr b.id", "/haimrb.id", "/hai"] {
             if lower == prefix || lower.starts_with(&format!("{}/", prefix)) {
                 let actual = &path[..prefix.len()];
                 return format!("{}/", actual);
