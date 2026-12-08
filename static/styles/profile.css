@@ -16,12 +16,11 @@
 .nav-clean-white .nav-tab.active { color:#0b3c9d; border-bottom-color:#c8102e; }
 .section-title { color:#082567; }
 .news-row-category,.company-channels a:hover { color:#0b3c9d; }
-.profile-video-card { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); border:1px solid #dce4f0; border-radius:14px; background:white; overflow:hidden; margin-bottom:24px; box-shadow:0 3px 16px #08256708; }
-.home-page>.profile-video-card { margin-bottom:0; order:-1; }
+.profile-video-card { display:block; border:1px solid #dce4f0; border-radius:12px; background:#04153b; overflow:hidden; margin:0; box-shadow:0 3px 14px #0825670d; }
 .profile-video-player { position:relative; background:#04153b; min-width:0; display:flex; flex-direction:column; justify-content:center; }
-.profile-video-label { display:flex; align-items:center; gap:7px; padding:10px 15px; background:#082567; color:white; font-size:10px; letter-spacing:.8px; font-weight:700; border-bottom:2px solid #c8102e; }
+.profile-video-label { display:flex; align-items:center; gap:7px; padding:8px 12px; background:#082567; color:white; font-size:10px; letter-spacing:.7px; font-weight:700; border-bottom:2px solid #c8102e; }
 .profile-live-dot { width:6px; height:6px; background:#e3213e; border-radius:50%; }
-.profile-video-player video { display:block; width:100%; aspect-ratio:16/9; max-height:310px; object-fit:contain; background:#04153b; }
+.profile-video-player video { display:block; width:100%; aspect-ratio:16/9; max-height:220px; object-fit:contain; background:#04153b; }
 .profile-video-copy { display:flex; flex-direction:column; justify-content:center; padding:24px 28px; min-width:0; }
 .profile-video-copy h2 { margin:5px 0 10px; color:#082567; font-size:30px; letter-spacing:-.9px; line-height:1.2; font-weight:900; }
 .profile-video-copy h2>span { color:#c8102e; }

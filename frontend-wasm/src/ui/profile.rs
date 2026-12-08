@@ -24,15 +24,13 @@ pub fn social_channels(state: &AppState) -> String {
 }
 
 pub fn render_profile_video(state: &AppState) -> String {
-    let s = &state.db.settings;
+    let _ = &state.db.settings;
     let bumper = state.official_bumper_video();
     format!(r#"
-<section class="profile-video-card" aria-label="Video profil HAI Mr B.id">
+<section class="profile-video-card profile-video-compact" aria-label="Video profil HAI Mr B.id">
   <div class="profile-video-player"><div class="profile-video-label"><span class="profile-live-dot"></span> VIDEO PROFIL · HAI MR B NEWS</div>
     <video data-profile-video="true" src="{source}" poster="{poster}" controls autoplay muted loop playsinline preload="metadata" aria-label="Video profil Media Multiplatform HAI MR B News"><a href="{source}">Putar video profil HAI Mr B.id</a></video>
   </div>
-  <div class="profile-video-copy"><span class="eyebrow">Media Multiplatform</span><h2>HAI Mr B<span>.id</span></h2><p>Dikelola oleh <strong>{company}</strong>.</p><p class="profile-video-intro">Portal berita daerah dan nasional, seni, budaya, serta informasi publik dalam satu jaringan media.</p><div class="profile-leader">Pemimpin Perusahaan / Redaksi <strong>{leader}</strong></div><div class="profile-video-actions"><a class="btn-primary" data-nav="/profil" href="{profile}">Profil &amp; Legalitas →</a><button type="button" class="btn-outline" data-action="open-bumper">Perbesar Video ↗</button></div><small>Video diputar tanpa suara. Aktifkan suara melalui kontrol pemutar.</small></div>
 </section>"#,
-        source = esc(&resolve_asset(&bumper.video_url)), poster = esc(&resolve_asset(&bumper.thumbnail)),
-        company = esc(&s.company_name), leader = esc(&s.leader_name), profile = esc(&app_url("/profil")))
+        source = esc(&resolve_asset(&bumper.video_url)), poster = esc(&resolve_asset(&bumper.thumbnail)))
 }

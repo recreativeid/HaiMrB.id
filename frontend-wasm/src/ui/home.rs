@@ -87,10 +87,9 @@ pub fn render_home(state: &AppState) -> String {
     }
     format!(r#"
 <div class="container main-wrap home-page">
-  {profile_video}
   <section class="newsroom-hero-2col" aria-label="Berita utama">
     <article class="jp-hero-card"><a class="jp-hero-link" data-nav="/berita/{slug}" href="{href}"><img src="{image}" alt="{title}" fetchpriority="high"/><div class="jp-hero-grad"></div><div class="jp-hero-content"><span class="badge-red">{category}</span><h1 class="jp-hero-title">{title}</h1><p class="jp-hero-excerpt">{excerpt}</p><div class="jp-hero-meta">{date} <span>•</span> {read_time}</div></div></a><div class="jp-hero-dots">{dots}</div><button type="button" class="hero-arrow hero-prev" data-action="hero-prev" aria-label="Headline sebelumnya">‹</button><button type="button" class="hero-arrow hero-next" data-action="hero-next" aria-label="Headline selanjutnya">›</button></article>
-    <section class="home-popular">{popular_heading}<div class="popular-news-list">{popular_rows}</div></section>
+    <aside class="home-side-rail" style="display:flex;flex-direction:column;gap:18px;">{profile_video}<section class="home-popular">{popular_heading}<div class="popular-news-list">{popular_rows}</div></section></aside>
   </section>
   <section class="home-latest">{latest_heading}<div class="chip-row">{filters}</div><div class="latest-news-grid">{latest_rows}</div><div class="news-more"><a class="btn-outline" data-nav="/kategori/berita-baru" href="{latest_url}">Lihat Semua Berita Terbaru →</a></div></section>
   {middle_ad}
