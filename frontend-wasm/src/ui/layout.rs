@@ -227,15 +227,9 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
 
         <div class="masthead-actions">
           <button type="button" class="btn-bumper" data-action="open-bumper">▶ Bumper Official</button>
-          <button type="button" class="btn-icon-sq" data-action="open-search-modal" title="Cari Berita">🔍</button>
+          <button type="button" class="btn-icon-sq btn-mobile-hide" data-action="open-search-modal" title="Cari Berita">🔍</button>
           <button type="button" class="btn-icon-sq" data-action="toggle-bookmarks" title="Berita Tersimpan">🔖{bm_badge}</button>
-          <div class="social-squares">
-            <a class="soc-sq soc-yt" href="{yt}" target="_blank" rel="noopener" title="YouTube">YT</a>
-            <a class="soc-sq soc-ig" href="{ig}" target="_blank" rel="noopener" title="Instagram">IG</a>
-            <a class="soc-sq soc-fb" href="{fb}" target="_blank" rel="noopener" title="Facebook">FB</a>
-            <a class="soc-sq soc-tt" href="{tt}" target="_blank" rel="noopener" title="TikTok">TT</a>
-            <a class="soc-sq soc-x" href="{tw}" target="_blank" rel="noopener" title="X">X</a>
-          </div>
+          {social_html}
           <button type="button" class="btn-menu-all" data-action="toggle-mega">☰ 30 Kanal</button>
         </div>
       </div>
@@ -344,7 +338,7 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
 
           <div style="line-height:1.7;">
             <h4 style="margin:0 0 10px;font-size:12px;font-weight:900;text-transform:uppercase;color:#f5b700;letter-spacing:0.06em;">
-              Alamat Redaksi &amp; Medsos
+              Alamat Redaksi &amp; Kontak
             </h4>
             <div>📍 {addr}</div>
             <div>📞 Hotline: <strong style="color:#fff;">{hotline}</strong></div>
@@ -401,11 +395,32 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
         logo_src = esc(&resolve_asset("/images/logo-haimrb.jpg")),
         cat_options = cat_options,
         bm_badge = bm_badge,
-        yt = esc(&s.youtube_url),
-        ig = esc(&s.instagram_url),
-        fb = esc(&s.facebook_url),
-        tt = esc(&s.tiktok_url),
-        tw = esc(&s.twitter_url),
+        social_html = {
+            let mut items = String::new();
+            for (url, cls, title, label) in [
+                (&s.youtube_url, "soc-yt", "YouTube", "YT"),
+                (&s.instagram_url, "soc-ig", "Instagram", "IG"),
+                (&s.facebook_url, "soc-fb", "Facebook", "FB"),
+                (&s.tiktok_url, "soc-tt", "TikTok", "TT"),
+                (&s.twitter_url, "soc-x", "X", "X"),
+            ] {
+                let u = url.trim();
+                if !u.is_empty() && u != "#" {
+                    items.push_str(&format!(
+                        r#"<a class="soc-sq {cls}" href="{u}" target="_blank" rel="noopener" title="{title}">{label}</a>"#,
+                        cls = cls,
+                        u = esc(u),
+                        title = title,
+                        label = label
+                    ));
+                }
+            }
+            if items.is_empty() {
+                String::new()
+            } else {
+                format!(r#"<div class="social-squares">{items}</div>"#)
+            }
+        },
         tier1_html = tier1_html,
         tier2_html = tier2_html,
         mega_html = mega_html,
