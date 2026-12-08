@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
   "headers": [
     {
       "source": "/assets/(.*)\\.wasm",
@@ -9,8 +12,10 @@
       ]
     }
   ],
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/.*", "dest": "/index.html" }
+  "rewrites": [
+    {
+      "source": "/((?!assets/|images/|videos/|uploads/|robots\\.txt|sitemap\\.xml|news-sitemap\\.xml|rss\\.xml).*)",
+      "destination": "/index.html"
+    }
   ]
 }
