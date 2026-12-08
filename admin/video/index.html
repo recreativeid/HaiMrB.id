@@ -1,146 +1,95 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>HAI Mr B.id — Media Multiplatform HAI MR B News | Aktual, Terpercaya &amp; Berbudaya</title>
-    <meta name="description" content="Portal Berita Multiplatform HAI Mr B.id (HAI MR B News) dikelola oleh PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon) — Menyajikan berita daerah, nasional, seni, budaya, pariwisata, ekonomi, politik, hukum, dan multimedia video." />
-    <meta name="keywords" content="HAI Mr B.id, HAI MR B News, PT Haji Abdullah Iman Cirebon, PT HAI Cirebon, berita cirebon, berita gegesik, berita nasional, berita daerah, seni budaya, kuliner cirebon, portal berita resmi" />
-    <meta name="author" content="Redaksi HAI Mr B.id — PT. Haji Abdullah Iman Cirebon" />
-    <meta name="publisher" content="PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon)" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot-news" content="index, follow" />
-    <link rel="canonical" href="https://haimrb.id/" />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:locale" content="id_ID" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="HAI Mr B.id — HAI MR B News" />
-    <meta property="og:title" content="HAI Mr B.id — Media Multiplatform HAI MR B News" />
-    <meta property="og:description" content="Portal Berita Multiplatform HAI MR B News dikelola oleh PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon)." />
-    <meta property="og:url" content="https://haimrb.id/" />
-    <meta property="og:image" content="https://haimrb.id/images/logo-haimrb.jpg" />
-    <meta property="og:image:secure_url" content="https://haimrb.id/images/logo-haimrb.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="1200" />
-    <meta property="og:image:type" content="image/jpeg" />
-
-    <!-- Twitter / X Cards -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@haimrbid" />
-    <meta name="twitter:creator" content="@haimrbid" />
-    <meta name="twitter:title" content="HAI Mr B.id — Media Multiplatform HAI MR B News" />
-    <meta name="twitter:description" content="Portal berita multiplatform resmi PT. Haji Abdullah Iman Cirebon." />
-    <meta name="twitter:image" content="https://haimrb.id/images/logo-haimrb.jpg" />
-
-    <!-- Theme & Feeds -->
-    <meta name="theme-color" content="#0A2463" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    <link rel="icon" type="image/jpeg" href="/images/logo-haimrb.jpg" />
-    <link rel="alternate" type="application/rss+xml" title="HAI Mr B.id RSS Feed" href="https://haimrb.id/rss.xml" />
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://haimrb.id/sitemap.xml" />
-
-    <!-- Structured Data (JSON-LD): NewsMediaOrganization & WebSite Searchbox -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "NewsMediaOrganization",
-          "@id": "https://haimrb.id/#organization",
-          "name": "HAI Mr B.id (Media Multiplatform HAI MR B News)",
-          "legalName": "PT. Haji Abdullah Iman Cirebon",
-          "taxID": "65.141.632-455.000",
-          "url": "https://haimrb.id/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://haimrb.id/images/logo-haimrb.jpg",
-            "width": 1024,
-            "height": 1024
-          },
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Jl. Blok V RT.003 RW.012 Desa Gegesik Kidul, Kecamatan Gegesik",
-            "addressLocality": "Kabupaten Cirebon",
-            "addressRegion": "Jawa Barat",
-            "postalCode": "45164",
-            "addressCountry": "ID"
-          },
-          "publishingPrinciples": "https://haimrb.id/pedoman-media-siber",
-          "ethicsPolicy": "https://haimrb.id/kode-etik",
-          "correctionsPolicy": "https://haimrb.id/redaksi",
-          "masthead": "https://haimrb.id/redaksi",
-          "sameAs": [
-            "https://www.youtube.com/@haimrbid",
-            "https://www.instagram.com/haimrbid",
-            "https://www.facebook.com/haimrbid",
-            "https://www.tiktok.com/@haimrbid",
-            "https://x.com/haimrbid"
-          ],
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+62-813-8839-049",
-            "contactType": "editorial",
-            "email": "haimrbid@gmail.com",
-            "availableLanguage": ["id", "en"]
-          }
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://haimrb.id/#website",
-          "url": "https://haimrb.id/",
-          "name": "HAI Mr B.id",
-          "description": "Media Multiplatform HAI MR B News — PT. Haji Abdullah Iman Cirebon.",
-          "publisher": {
-            "@id": "https://haimrb.id/#organization"
-          },
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://haimrb.id/cari?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-          }
-        }
-      ]
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAI Mr B.id</title>
+  <meta name="description" content="HAI Mr B.id (Media Multiplatform HAI MR B News) — Portal berita digital aktual, terpercaya, dan independen yang dikelola oleh PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon). Menyajikan liputan daerah, nasional, seni, budaya, pariwisata, ekonomi, politik, hukum, hingga multimedia foto dan video." />
+  <meta name="theme-color" content="#0A2463" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HAI Mr B.id" />
+  <meta property="og:description" content="HAI Mr B.id (Media Multiplatform HAI MR B News) — Portal berita digital aktual, terpercaya, dan independen yang dikelola oleh PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon). Menyajikan liputan daerah, nasional, seni, budaya, pariwisata, ekonomi, politik, hukum, hingga multimedia foto dan video." />
+  <meta property="og:site_name" content="HAI Mr B.id" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    html,body{margin:0;padding:0;background:#F4F7FC;color:#0F172A;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+    .rust-boot-splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(135deg,#0A2463 0%,#123C94 60%,#B80C24 100%);color:#fff;text-align:center;padding:24px}
+    .rust-boot-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .rust-boot-dot{width:8px;height:8px;border-radius:50%;background:#FF4D6A;box-shadow:0 0 0 4px rgba(255,77,106,.28)}
+    .rust-boot-title{font-family:'Newsreader',Georgia,serif;font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0}
+    .rust-boot-sub{font-size:14px;opacity:.88;margin:0;max-width:460px}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsMediaOrganization",
+    "name": "HAI Mr B.id",
+    "alternateName": "HAI MR B News Multiplatform",
+    "url": "https://haimrb.id/",
+    "email": "haimrbid@gmail.com",
+    "telephone": "+628138839049",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. Blok V RT.003 RW.012 Desa Gegesik Kidul Kecamatan Gegesik",
+      "addressLocality": "Kabupaten Cirebon",
+      "postalCode": "45164",
+      "addressCountry": "ID"
+    },
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon)",
+      "identifier": "AHU-003311.AH.01.31.2022"
     }
-    </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-    (function () {
-      var h = window.location.hostname || '';
-      var p = window.location.pathname || '/';
-      var base = '';
-      if (/\.github\.io$/i.test(h)) {
-        var gh = p.match(/^(\/[^/]+)(?:\/|$)/);
-        if (gh) base = gh[1];
-      } else {
-        var m = p.match(/^(\/(?:HAI(?:%20|\s)Mr(?:%20|\s)B\.id|HaiMrB\.id))(?:\/|$)/i);
-        if (m) base = m[1];
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div class="rust-boot-splash">
+      <div class="rust-boot-badge"><span class="rust-boot-dot"></span>HAI Mr B.id &bull; Rust WebAssembly Newsroom</div>
+      <h1 class="rust-boot-title">HAI Mr B.id</h1>
+      <p class="rust-boot-sub">Memuat portal berita multiplatform PT. Haji Abdullah Iman Cirebon...</p>
+    </div>
+  </div>
+  <script type="module">
+    function detectBase() {
+      const host = location.hostname.toLowerCase();
+      const path = location.pathname;
+      if (host.endsWith(".github.io")) {
+        const seg = path.replace(/^\/+/, "").split("/")[0];
+        if (seg) return "/" + seg + "/";
       }
-      var icon = document.querySelector('link[rel="icon"]');
-      if (icon && base) icon.setAttribute('href', base + '/images/logo-haimrb.jpg');
-      var link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.crossOrigin = '';
-      link.href = base + '/assets/index-DTOlnqMq.css';
-      document.head.appendChild(link);
-      var s = document.createElement('script');
-      s.type = 'module';
-      s.crossOrigin = '';
-      s.src = base + '/assets/index-D7uh9OYS.js';
-      document.head.appendChild(s);
-    })();
-    </script>
-  </head>
-  <body class="bg-[#F4F6FA] text-slate-900 antialiased selection:bg-[#D91E28] selection:text-white">
-    <div id="app"></div>
-  </body>
+      const lower = path.toLowerCase();
+      for (const prefix of ["/hai%20mr%20b.id", "/hai mr b.id", "/haimrb.id"]) {
+        if (lower === prefix || lower.startsWith(prefix + "/")) {
+          return path.slice(0, prefix.length) + "/";
+        }
+      }
+      return "/";
+    }
+    const base = detectBase();
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = base + "assets/portal.css";
+    document.head.appendChild(css);
+
+    const ico = document.createElement("link");
+    ico.rel = "icon";
+    ico.type = "image/jpeg";
+    ico.href = base + "images/logo-haimrb.jpg";
+    document.head.appendChild(ico);
+
+    try {
+      const wasmMod = await import(base + "assets/haimrb_wasm.js");
+      await wasmMod.default(base + "assets/haimrb_wasm_bg.wasm");
+    } catch (err) {
+      const app = document.getElementById("app");
+      if (app) {
+        app.innerHTML = `<div style="max-width:560px;margin:48px auto;padding:24px;border-radius:12px;background:#fff;border:2px solid #D90429;font-family:sans-serif"><h2 style="color:#0A2463;margin-top:0">Gagal Memuat Portal Rust WASM</h2><p style="color:#334155">${String(err)}</p></div>`;
+      }
+    }
+  </script>
+</body>
 </html>

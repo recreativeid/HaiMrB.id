@@ -1,16 +1,17 @@
-# Dependencies & build caches
-frontend/node_modules/
-frontend/dist/
-backend/.gocache/
-backend/mftn-server.exe
-backend/haimrb-server.exe
-backend/*.exe
+# Rust build & runtime artifacts
+/target/
+/dist/
+backend-server/data/
+*.exe
 
-# Local env, runtime & sensitive/archive files
-backend/.env
-backend/data/
+# Local secrets & deploy bundles
+.env
+*.env
 cpanel_cookies.txt
 deploy.zip
+
+# OS & tool noise
 .jarvisignore
 .DS_Store
 Thumbs.db
+desktop.ini

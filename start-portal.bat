@@ -1,18 +1,16 @@
 @echo off
-title HAI Mr B.id Server - PT. Haji Abdullah Iman Cirebon (Golang + Vue 3)
-echo ====================================================
-echo   HAI Mr B.id - MEDIA MULTIPLATFORM HAI MR B NEWS
-echo   PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon)
-echo   Aktual * Terpercaya * Berbudaya * Multiplatform
-echo ====================================================
-echo.
-echo Menjalankan server di http://localhost:8080 ...
-echo Login Admin: http://localhost:8080/admin/login
-echo.
-cd /d "%~dp0backend"
-if exist "haimrb-server.exe" (
-  haimrb-server.exe
+title HAI Mr B.id - Portal Berita Multiplatform (Rust Server)
+echo ====================================================================
+echo   HAI Mr B.id - PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon)
+echo   Starting Pure Rust Portal Server (WASM + Axum) on port 8080...
+echo ====================================================================
+setlocal
+set PORT=8080
+if exist "%USERPROFILE%\.devtools\w64devkit\bin" set "PATH=%USERPROFILE%\.devtools\w64devkit\bin;%USERPROFILE%\.cargo\bin;%PATH%"
+
+if exist "target\release\haimrb-server.exe" (
+    "target\release\haimrb-server.exe"
 ) else (
-  "C:\Program Files\Go\bin\go.exe" run .
+    cargo run --release -p haimrb-server
 )
 pause

@@ -1,4 +1,4 @@
-name: Deploy HAI Mr B.id (PT HAI Cirebon) to GitHub Pages
+name: Deploy HAI Mr B.id (Rust WASM) to GitHub Pages
 
 on:
   push:
@@ -19,35 +19,34 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Rust toolchain (wasm32-unknown-unknown)
+        uses: dtolnay/rust-toolchain@stable
         with:
-          node-version: 20
-          cache: 'npm'
-          cache-dependency-path: frontend/package-lock.json
+          targets: wasm32-unknown-unknown
 
-      - name: Install Frontend Dependencies
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install wasm-bindgen-cli 0.2.100
         run: |
-          cd frontend
-          npm ci
+          curl -sSL https://github.com/rustwasm/wasm-bindgen/releases/download/0.2.100/wasm-bindgen-0.2.100-x86_64-unknown-linux-musl.tar.gz -o /tmp/wb.tar.gz
+          tar -xzf /tmp/wb.tar.gz -C /tmp
+          sudo mv /tmp/wasm-bindgen-0.2.100-x86_64-unknown-linux-musl/wasm-bindgen /usr/local/bin/
+          wasm-bindgen --version
 
-      - name: Build Frontend for GitHub Pages
-        run: |
-          cd frontend
-          npm run build
-          cp dist/index.html dist/404.html
-          touch dist/.nojekyll
+      - name: Build Rust WASM Portal with xtask
+        run: cargo run --release -p xtask -- build
 
-      - name: Setup GitHub Pages
+      - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload Pages Artifact
+      - name: Upload Pages Artifact (dist/)
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './frontend/dist'
+          path: dist
 
   deploy:
     environment:

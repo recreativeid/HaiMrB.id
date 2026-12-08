@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politik — HAI Mr B.id</title>
+  <meta name="description" content="Dinamika politik lokal dan nasional, parlemen, demokrasi, dan kebijakan" />
+  <meta name="theme-color" content="#0A2463" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Politik — HAI Mr B.id" />
+  <meta property="og:description" content="Dinamika politik lokal dan nasional, parlemen, demokrasi, dan kebijakan" />
+  <meta property="og:site_name" content="HAI Mr B.id" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    html,body{margin:0;padding:0;background:#F4F7FC;color:#0F172A;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+    .rust-boot-splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(135deg,#0A2463 0%,#123C94 60%,#B80C24 100%);color:#fff;text-align:center;padding:24px}
+    .rust-boot-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .rust-boot-dot{width:8px;height:8px;border-radius:50%;background:#FF4D6A;box-shadow:0 0 0 4px rgba(255,77,106,.28)}
+    .rust-boot-title{font-family:'Newsreader',Georgia,serif;font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0}
+    .rust-boot-sub{font-size:14px;opacity:.88;margin:0;max-width:460px}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsMediaOrganization",
+    "name": "HAI Mr B.id",
+    "alternateName": "HAI MR B News Multiplatform",
+    "url": "https://haimrb.id/",
+    "email": "haimrbid@gmail.com",
+    "telephone": "+628138839049",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. Blok V RT.003 RW.012 Desa Gegesik Kidul Kecamatan Gegesik",
+      "addressLocality": "Kabupaten Cirebon",
+      "postalCode": "45164",
+      "addressCountry": "ID"
+    },
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon)",
+      "identifier": "AHU-003311.AH.01.31.2022"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div class="rust-boot-splash">
+      <div class="rust-boot-badge"><span class="rust-boot-dot"></span>HAI Mr B.id &bull; Rust WebAssembly Newsroom</div>
+      <h1 class="rust-boot-title">HAI Mr B.id</h1>
+      <p class="rust-boot-sub">Memuat portal berita multiplatform PT. Haji Abdullah Iman Cirebon...</p>
+    </div>
+  </div>
+  <script type="module">
+    function detectBase() {
+      const host = location.hostname.toLowerCase();
+      const path = location.pathname;
+      if (host.endsWith(".github.io")) {
+        const seg = path.replace(/^\/+/, "").split("/")[0];
+        if (seg) return "/" + seg + "/";
+      }
+      const lower = path.toLowerCase();
+      for (const prefix of ["/hai%20mr%20b.id", "/hai mr b.id", "/haimrb.id"]) {
+        if (lower === prefix || lower.startsWith(prefix + "/")) {
+          return path.slice(0, prefix.length) + "/";
+        }
+      }
+      return "/";
+    }
+    const base = detectBase();
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = base + "assets/portal.css";
+    document.head.appendChild(css);
+
+    const ico = document.createElement("link");
+    ico.rel = "icon";
+    ico.type = "image/jpeg";
+    ico.href = base + "images/logo-haimrb.jpg";
+    document.head.appendChild(ico);
+
+    try {
+      const wasmMod = await import(base + "assets/haimrb_wasm.js");
+      await wasmMod.default(base + "assets/haimrb_wasm_bg.wasm");
+    } catch (err) {
+      const app = document.getElementById("app");
+      if (app) {
+        app.innerHTML = `<div style="max-width:560px;margin:48px auto;padding:24px;border-radius:12px;background:#fff;border:2px solid #D90429;font-family:sans-serif"><h2 style="color:#0A2463;margin-top:0">Gagal Memuat Portal Rust WASM</h2><p style="color:#334155">${String(err)}</p></div>`;
+      }
+    }
+  </script>
+</body>
+</html>
