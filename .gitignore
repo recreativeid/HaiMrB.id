@@ -18,3 +18,5 @@ desktop.ini
 
 # CodeGraph local index
 .codegraph/
+.vercel
+.env*

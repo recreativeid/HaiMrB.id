@@ -65,9 +65,9 @@ fn build_spa_html(page_title: &str, page_desc: &str) -> String {
   <meta property="og:site_name" content="HAI Mr B.id" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    html,body{{margin:0;padding:0;background:#F4F7FC;color:#0F172A;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}}
+    html,body{{margin:0;padding:0;background:#F4F7FC;color:#0F172A;font-family:'Poppins',system-ui,-apple-system,sans-serif}}
   </style>
   <script type="application/ld+json">
   {{
