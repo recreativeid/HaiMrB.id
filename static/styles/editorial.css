@@ -223,14 +223,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px so
 
 /* Reference-style editorial workspace. */
 .admin-shell { display:grid; grid-template-columns:256px minmax(0,1fr); background:#f5f5f5; min-height:100vh; }
-.admin-sidebar { position:sticky; top:0; height:100dvh; background:#0b0b0b; border-right:1px solid #1f2937; color:#9ca3af; z-index:50; }
+.admin-sidebar { position:fixed; top:0; left:0; bottom:0; width:256px; height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; background:#0b0b0b; border-right:1px solid #1f2937; color:#9ca3af; z-index:50; }
 .admin-brand { height:70px; padding:0 18px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #1f2937; }
 .admin-brand .brand-lockup { gap:8px; }
 .admin-brand .brand-emblem { width:34px; height:34px; }
 .admin-brand .brand-hai { font-size:17px; letter-spacing:-.5px; }
 .admin-brand .brand-news { font-size:8px; padding:3px; }
 .admin-brand .brand-sub { font-size:7px; letter-spacing:1.2px; }
-.admin-nav { padding:14px 12px; flex:1; overflow-y:auto; }
+.admin-nav { padding:14px 12px; flex:1; min-height:0; overflow-y:auto; }
+.admin-brand,.admin-profile { flex-shrink:0; }
 .admin-nav-label { padding:6px 12px 10px; font-size:9px; font-weight:700; letter-spacing:1px; color:#6b7280; text-transform:uppercase; }
 .admin-nav-label:not(:first-child) { margin-top:14px; }
 .admin-nav-btn { position:relative; padding:11px 13px; gap:12px; font-size:12px; font-weight:500; color:#9ca3af; margin-bottom:3px; border-radius:6px; }
@@ -245,7 +246,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px so
 .admin-profile div>span { display:block; color:#6b7280; font-size:9px; margin-top:2px; }
 .user-avatar { width:34px; height:34px; border-radius:50%; background:#c8102e; color:white; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; }
 .user-avatar-small { width:30px; height:30px; font-size:11px; margin-left:4px; }
-.admin-workspace { display:flex; flex-direction:column; min-width:0; }
+.admin-workspace { display:flex; flex-direction:column; min-width:0; grid-column:2; }
 .admin-topbar { min-height:70px; padding:0 28px; position:sticky; top:0; z-index:30; gap:12px; }
 .admin-topbar-title { display:flex; align-items:center; gap:12px; min-width:0; }
 .admin-topbar-title>div { display:flex; gap:8px; align-items:center; }
@@ -311,6 +312,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px so
   .home-media-grid { gap:16px; }
   .article-detail-layout { grid-template-columns:minmax(0,1fr); }
   .admin-shell { grid-template-columns:minmax(0,1fr); }
+  .admin-workspace { grid-column:1; }
   .admin-sidebar { position:fixed; inset:0 auto 0 0; width:256px; transform:translateX(-100%); transition:transform .2s; }
   .sidebar-open .admin-sidebar { transform:translateX(0); }
   .admin-sidebar-close { display:inline-flex; width:28px; height:28px; }
