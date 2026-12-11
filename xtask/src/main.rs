@@ -233,7 +233,7 @@ fn generate_seo_files(dist: &Path, db: &Value) {
     fs::write(dist.join("news-sitemap.xml"), news_sitemap).expect("write news-sitemap.xml");
 
     let rss = format!(
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\">\n  <channel>\n    <title>HAI Mr B.id — Portal Berita Multiplatform</title>\n    <link>{}/</link>\n    <description>Portal Berita PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon) — Fakta Tajam, Berimbang &amp; Tepercaya</description>\n    <language>id-ID</language>\n{}  </channel>\n</rss>\n",
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\">\n  <channel>\n    <title>HAI Mr B.id — Portal Berita Multiplatform</title>\n    <link>{}/</link>\n    <description>Portal Berita PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon) — Berita Berbudaya, Informasi Terpercaya</description>\n    <language>id-ID</language>\n{}  </channel>\n</rss>\n",
         base_url, rss_items
     );
     fs::write(dist.join("rss.xml"), rss).expect("write rss.xml");
@@ -433,7 +433,7 @@ fn main() {
         .get("settings")
         .and_then(|s| s.get("site_description"))
         .and_then(|v| v.as_str())
-        .unwrap_or("Portal Berita Multiplatform HAI Mr B.id dikelola oleh PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon). Fakta Tajam, Berimbang & Tepercaya.");
+        .unwrap_or("Portal Berita Multiplatform HAI Mr B.id dikelola oleh PT. Haji Abdullah Iman Cirebon (PT HAI Cirebon). Berita Berbudaya, Informasi Terpercaya.");
 
     let index_html = build_spa_html(default_title, default_desc);
     fs::write(dist.join("index.html"), &index_html).expect("write dist/index.html");

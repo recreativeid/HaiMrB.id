@@ -722,7 +722,7 @@ fn attach_listeners() {
                                 category_id: cat_id,
                                 category_name: cname,
                                 category_slug: cslug,
-                                author_name: if author.is_empty() { "MOH RIFAI".into() } else { author },
+                                author_name: if author.is_empty() { "Moh Rifai".into() } else { author },
                                 author_role: "Redaksi".into(),
                                 editor_name: "Mohammad Abdillah Farhan".into(),
                                 status: "published".into(),

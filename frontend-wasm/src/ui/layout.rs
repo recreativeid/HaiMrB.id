@@ -16,7 +16,7 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
         }
     }
     if ticker_items.is_empty() {
-        ticker_items = "<span class=\"ticker-item\">Selamat datang di HAI Mr B.id — Fakta Tajam, Berimbang &amp; Tepercaya.</span>".into();
+        ticker_items = "<span class=\"ticker-item\">Selamat datang di HAI Mr B.id — Berita Berbudaya, Informasi Terpercaya.</span>".into();
     }
     let mut nav = String::new();
     for (slug, label, path) in [
@@ -64,7 +64,7 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
         <a class="brand-lockup" data-nav="/" href="{home}" aria-label="HAI Mr B.id — Beranda">
           <img class="brand-emblem" src="{logo}" alt="" />
           <div><div class="brand-title-row"><span class="brand-hai">HAI MR B<span class="brand-dotid">.ID</span></span><span class="brand-news">NEWS</span></div>
-          <div class="brand-sub">Fakta Tajam, Berimbang &amp; Tepercaya</div></div>
+          <div class="brand-sub">Berita Berbudaya, Informasi Terpercaya</div></div>
         </a>
         <div class="masthead-actions">
           <button type="button" class="header-icon" data-action="open-search-modal" aria-label="Cari berita">{search_icon}</button>
@@ -82,7 +82,7 @@ pub fn render_public_shell(state: &AppState, main_html: &str) -> String {
     <div class="container footer-ad">{top_ad}</div>
   </main>
   <footer class="site-footer"><div class="container">
-    <div class="footer-top"><a class="footer-brand" data-nav="/" href="{home}"><img src="{logo}" alt=""/><span><strong>HAI MR B<span class="brand-dotid">.ID</span></strong><small>Fakta Tajam, Berimbang &amp; Tepercaya</small></span></a><nav aria-label="Informasi perusahaan">{footer_links}</nav><div class="footer-socials">{socials}</div></div>
+    <div class="footer-top"><a class="footer-brand" data-nav="/" href="{home}"><img src="{logo}" alt=""/><span><strong>HAI MR B<span class="brand-dotid">.ID</span></strong><small>Berita Berbudaya, Informasi Terpercaya</small></span></a><nav aria-label="Informasi perusahaan">{footer_links}</nav><div class="footer-socials">{socials}</div></div>
     <div class="footer-base"><div>{address}<div class="footer-contacts"><span>Hotline / WhatsApp:</span>{contacts}<a href="mailto:{email}">{email}</a></div></div><div>© 2026 HAI Mr B.id. All Rights Reserved.</div></div>
     <div class="footer-legal"><span>{company} • {ahu} • NPWP {npwp} • NIB {nib} • KBLI {kbli}</span><a data-nav="/admin/login" href="{admin}">CMS Redaksi</a></div>
   </div></footer>
@@ -396,7 +396,7 @@ pub fn render_ad_slot(state: &AppState, position: &str) -> String {
 <div class="ad-slot">
   <div class="ad-slot-label">
     <span>Advertorial &amp; Sponsor Resmi HAI Mr B.id</span>
-    <span>Iklan: Tarsidi / Marketing: Sanita-Endel</span>
+    <span>Iklan: Tarsidi / Marketing: Sarnita</span>
   </div>
   <a class="ad-banner-wrap" href="{href}" {nav_attr}>
     <img src="{img}" alt="{title}" />

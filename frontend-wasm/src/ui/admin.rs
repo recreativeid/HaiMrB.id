@@ -10,7 +10,7 @@ pub fn render_admin_login(state: &AppState) -> String {
   <header class="login-top"><div class="container"><a data-nav="/" href="{home}">{back} Kunjungi Portal Publik HAI Mr B.id</a><span>PORTAL CMS REDAKSI</span></div></header>
   <main class="login-main"><div class="login-card">
     <div class="login-brand">
-      <a class="brand-lockup" data-nav="/" href="{home}"><img class="brand-emblem" src="{logo}" alt="HAI Mr B.id" /><div><div class="brand-title-row"><span class="brand-hai">HAI MR B<span class="brand-dotid">.ID</span></span><span class="brand-news">NEWS</span></div><div class="brand-sub">Fakta Tajam, Berimbang &amp; Tepercaya</div></div></a>
+      <a class="brand-lockup" data-nav="/" href="{home}"><img class="brand-emblem" src="{logo}" alt="HAI Mr B.id" /><div><div class="brand-title-row"><span class="brand-hai">HAI MR B<span class="brand-dotid">.ID</span></span><span class="brand-news">NEWS</span></div><div class="brand-sub">Berita Berbudaya, Informasi Terpercaya</div></div></a>
       <p>Sistem Editorial &amp; Content Management</p><span>PT. Haji Abdullah Iman Cirebon</span>
     </div>
     <div class="login-body">
@@ -216,7 +216,7 @@ fn render_admin_articles(state: &AppState) -> String {
     let e_author = editing
         .as_ref()
         .map(|a| a.author_name.as_str())
-        .unwrap_or("MOH RIFAI");
+        .unwrap_or("Moh Rifai");
     let e_feat = editing.as_ref().map(|a| a.is_featured).unwrap_or(false);
     let e_break = editing.as_ref().map(|a| a.is_breaking).unwrap_or(false);
 

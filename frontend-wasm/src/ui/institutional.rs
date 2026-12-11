@@ -67,7 +67,7 @@ fn render_profil_tab(state: &AppState) -> String {
 <div class="company-profile-grid"><div><p>Media Multiplatform <strong>HAI MR B News</strong> dikelola oleh <strong>{company}</strong>. Portal berita HAI Mr B.id menghadirkan informasi daerah dan nasional, seni, budaya, pariwisata, serta kehidupan masyarakat melalui jurnalisme yang berimbang dan bertanggung jawab.</p><dl class="company-summary"><div><dt>Pemimpin Perusahaan / Redaksi</dt><dd>{leader}</dd></div><div><dt>Jenis Website</dt><dd>Portal Berita</dd></div><div><dt>Nama Website / Domain</dt><dd>HAI Mr B.id / haimrb.id</dd></div></dl></div>
 <dl class="company-legal"><div><dt>Nomor AHU</dt><dd>{ahu}</dd></div><div><dt>NPWP</dt><dd>{npwp}</dd></div><div><dt>NIB</dt><dd>{nib}</dd></div><div><dt>KBLI</dt><dd>{kbli}</dd></div></dl></div>
 <div class="company-social"><h3>Media Sosial</h3><p>Jaringan media multiplatform HAI MR B News.</p>{socials}</div></section>
-<section id="kontak" class="desk-card company-contacts"><div class="section-head"><h2 class="section-title"><span class="bar"></span>Alamat &amp; Kontak Redaksi</h2></div><div class="company-contact-grid"><div><h3>Alamat Redaksi</h3><p>{address}</p></div><div><h3>Hotline / WhatsApp</h3><div class="company-contact-links">{contacts}</div><a class="company-email" href="mailto:{email}">{email}</a></div><div><h3>Divisi Usaha</h3><dl><div><dt>Marketing</dt><dd>Sanita/Endel</dd></div><div><dt>Sirkulasi</dt><dd>Pepen</dd></div><div><dt>Iklan</dt><dd>Tarsidi</dd></div></dl></div></div></section>
+<section id="kontak" class="desk-card company-contacts"><div class="section-head"><h2 class="section-title"><span class="bar"></span>Alamat &amp; Kontak Redaksi</h2></div><div class="company-contact-grid"><div><h3>Alamat Redaksi</h3><p>{address}</p></div><div><h3>Hotline / WhatsApp</h3><div class="company-contact-links">{contacts}</div><a class="company-email" href="mailto:{email}">{email}</a></div><div><h3>Divisi Usaha</h3><dl><div><dt>Marketing</dt><dd>Sarnita</dd></div><div><dt>Sirkulasi</dt><dd>Pepen</dd></div><div><dt>Iklan</dt><dd>Tarsidi</dd></div></dl></div></div></section>
 <section class="desk-card company-channels"><div class="section-head"><h2 class="section-title"><span class="bar"></span>30 Kanal &amp; Fitur Portal</h2></div><nav aria-label="Seluruh kanal berita">{channels}</nav></section>"#,
         company = esc(&s.company_name), leader = esc(&s.leader_name), ahu = esc(&s.company_ahu), npwp = esc(&s.company_npwp),
         nib = esc(&s.company_nib), kbli = esc(&s.company_kbli), address = esc(&s.office_address), email = esc(&s.redaksi_email),
@@ -103,21 +103,21 @@ fn render_redaksi_tab(state: &AppState) -> String {
 <div class="desk-card" style="padding:20px;margin-bottom:20px;">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:20px;">
     <div style="background:#fff1f2;padding:16px;border-radius:6px;border-left:4px solid #c8102e;font-size:13px;line-height:1.7;">
-      <div><strong style="color:#c8102e;">Pemimpin Perusahaan / Redaksi:</strong><br/><strong style="font-size:16px;color:#0f172a;">MOH RIFAI</strong></div>
+      <div><strong style="color:#c8102e;">Pemimpin Perusahaan / Redaksi:</strong><br/><strong style="font-size:16px;color:#0f172a;">Moh Rifai</strong></div>
       <div style="margin-top:8px;"><strong style="color:#c8102e;">Penasehat Hukum:</strong><br/>Dr. H. Harmono, SH, MH</div>
       <div style="margin-top:8px;"><strong style="color:#c8102e;">Redaktur Pelaksana:</strong><br/>Mohammad Abdillah Farhan</div>
-      <div style="margin-top:8px;"><strong style="color:#c8102e;">Redaktur:</strong><br/>Ana Sumianah, Naufal Rifan Analisa, Mohammad Alfian Darmawan</div>
+      <div style="margin-top:8px;"><strong style="color:#c8102e;">Redaktur:</strong><br/>Ana Sumianah, Naufal Rifan Analis, Mohammad Alfian Darmawan</div>
     </div>
     <div style="background:#fff1f2;padding:16px;border-radius:6px;border-left:4px solid #c8102e;font-size:12.5px;line-height:1.7;">
       <strong style="color:#c8102e;text-transform:uppercase;display:block;margin-bottom:6px;">Wartawan / Reporter Biro Daerah</strong>
       <div><strong>CIREBON:</strong> Mohammad Abdul Mukti, Maesaroh</div>
       <div><strong>JAKARTA:</strong> Sunariyadi</div>
-      <div><strong>BEKASI:</strong> Mohammad Wahidin, Reza, Arya</div>
+      <div><strong>BEKASI:</strong> Mohammad Wahidin, Reza, Arya, Selva</div>
       <div><strong>SUBANG:</strong> Mohammad Jumadi, Faizal, Sammy</div>
-      <div><strong>BANDUNG:</strong> Andriyani</div>
+      <div><strong>BANDUNG:</strong> Andriyani, Nining</div>
       <div><strong>CIAMIS:</strong> Nurmawan, Wina</div>
       <div style="margin-top:10px;padding-top:8px;border-top:1px solid #fecdd3;">
-        <strong>MARKETING:</strong> Sanita/Endel &bull; <strong>SIRKULASI:</strong> Pepen &bull; <strong>IKLAN:</strong> Tarsidi
+        <strong>MARKETING:</strong> Sarnita &bull; <strong>SIRKULASI:</strong> Pepen &bull; <strong>IKLAN:</strong> Tarsidi
       </div>
     </div>
   </div>
