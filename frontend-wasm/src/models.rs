@@ -36,6 +36,8 @@ pub struct NextIds {
     pub users: u64,
     #[serde(default = "one")]
     pub videos: u64,
+    #[serde(default = "one")]
+    pub live_streams: u64,
 }
 
 fn one() -> u64 {
@@ -298,6 +300,8 @@ pub struct SeedDatabase {
     #[serde(default)]
     pub videos: Vec<Video>,
     #[serde(default)]
+    pub live_streams: Vec<LiveStream>,
+    #[serde(default)]
     pub comments: Vec<Comment>,
     #[serde(default)]
     pub editorial_team: Vec<EditorialMember>,
@@ -305,6 +309,26 @@ pub struct SeedDatabase {
     pub ads: Vec<Ad>,
     #[serde(default)]
     pub settings: Settings,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct LiveStream {
+    pub id: u64,
+    pub title: String,
+    #[serde(default)]
+    pub youtube_url: String,
+    #[serde(default)]
+    pub youtube_id: String,
+    #[serde(default)]
+    pub thumbnail: String,
+    #[serde(default)]
+    pub scheduled_at: String,
+    #[serde(default)]
+    pub status: String,
+    #[serde(default)]
+    pub description: String,
+    #[serde(default)]
+    pub created_at: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]

@@ -3,11 +3,12 @@ mod router;
 mod store;
 mod ui;
 
-use crate::models::{Ad, Article, Category, EditorialMember, Video};
+use crate::models::{Ad, Article, Category, EditorialMember, LiveStream, Video};
 use crate::router::Route;
 use crate::store::{
     app_url, extract_youtube_id, next_ad_id, next_article_id, next_cat_id, next_editorial_id,
-    next_video_id, now_iso, resolve_asset, slugify, unused_user_check, upsert_category_ref, AppState,
+    next_live_id, next_video_id, now_iso, now_local_iso, resolve_asset, slugify, unused_user_check,
+    upsert_category_ref, youtube_thumbnail, AppState,
 };
 use std::cell::RefCell;
 use wasm_bindgen::prelude::*;
@@ -355,6 +356,43 @@ fn attach_listeners() {
             }
             return;
         }
+        if let Some((_el, id_s)) = find_attr_target(&target, "data-admin-del-live") {
+            if let Ok(id) = id_s.parse::<u64>() {
+                APP.with(|cell| {
+                    let mut b = cell.borrow_mut();
+                    let st = b.as_mut().unwrap();
+                    st.db.live_streams.retain(|s| s.id != id);
+                    if st.admin_edit_live_id == Some(id) { st.admin_edit_live_id = None; }
+                    st.save();
+                });
+                render();
+            }
+            return;
+        }
+        if let Some((_el, id_s)) = find_attr_target(&target, "data-admin-edit-live") {
+            if let Ok(id) = id_s.parse::<u64>() {
+                APP.with(|cell| {
+                    let mut b = cell.borrow_mut();
+                    b.as_mut().unwrap().admin_edit_live_id = Some(id);
+                });
+                render();
+            }
+            return;
+        }
+        if let Some((_el, id_s)) = find_attr_target(&target, "data-admin-toggle-live") {
+            if let Ok(id) = id_s.parse::<u64>() {
+                APP.with(|cell| {
+                    let mut b = cell.borrow_mut();
+                    let st = b.as_mut().unwrap();
+                    if let Some(s) = st.db.live_streams.iter_mut().find(|x| x.id == id) {
+                        s.status = if s.status == "live" { "ended".into() } else { "live".into() };
+                    }
+                    st.save();
+                });
+                render();
+            }
+            return;
+        }
         if let Some((_el, id_s)) = find_attr_target(&target, "data-admin-del-vid") {
             if let Ok(id) = id_s.parse::<u64>() {
                 APP.with(|cell| {
@@ -586,6 +624,13 @@ fn attach_listeners() {
                     });
                     render();
                 }
+                "live-cancel" => {
+                    APP.with(|cell| {
+                        let mut b = cell.borrow_mut();
+                        b.as_mut().unwrap().admin_edit_live_id = None;
+                    });
+                    render();
+                }
                 _ => {}
             }
         }
@@ -767,6 +812,48 @@ fn attach_listeners() {
                     });
                     st.save();
                     st.show_toast("Kategori ditambahkan!", false);
+                });
+                render();
+            }
+            "admin-live" => {
+                let title = val_of("live-title");
+                let url = val_of("live-url");
+                let sched = val_of("live-sched");
+                let status = val_of("live-status");
+                let desc = val_of("live-desc");
+                if title.trim().is_empty() || url.trim().is_empty() {
+                    return;
+                }
+                let yt_id = extract_youtube_id(&url);
+                let thumb = youtube_thumbnail(&yt_id);
+                APP.with(|cell| {
+                    let mut b = cell.borrow_mut();
+                    let st = b.as_mut().unwrap();
+                    if let Some(edit_id) = st.admin_edit_live_id.take() {
+                        if let Some(s) = st.db.live_streams.iter_mut().find(|x| x.id == edit_id) {
+                            s.title = title;
+                            s.youtube_url = url;
+                            s.youtube_id = yt_id;
+                            s.thumbnail = thumb;
+                            s.scheduled_at = sched;
+                            s.status = status;
+                            s.description = desc;
+                        }
+                    } else {
+                        let id = next_live_id(&mut st.db);
+                        st.db.live_streams.insert(0, LiveStream {
+                            id,
+                            title,
+                            youtube_url: url,
+                            youtube_id: yt_id,
+                            thumbnail: thumb,
+                            scheduled_at: sched,
+                            status,
+                            description: desc,
+                            created_at: now_local_iso(),
+                        });
+                    }
+                    st.save();
                 });
                 render();
             }

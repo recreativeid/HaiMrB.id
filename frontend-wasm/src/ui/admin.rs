@@ -1,4 +1,4 @@
-use crate::store::{app_url, esc, format_views, resolve_asset, AppState};
+use crate::store::{app_url, esc, extract_youtube_id, format_views, resolve_asset, youtube_thumbnail, AppState};
 use crate::ui::icons::icon;
 
 pub fn render_admin_login(state: &AppState) -> String {
@@ -36,6 +36,7 @@ pub fn render_admin_shell(state: &AppState, section: &str) -> String {
     let items = [
         ("dashboard", "Dashboard", "/admin", "home"), ("berita", "Berita", "/admin/berita", "news"),
         ("kategori", "Kategori / Rubrik", "/admin/kategori", "tag"), ("video", "Video", "/admin/video", "video"),
+        ("live", "Live Streaming", "/admin/live", "video"),
         ("redaksi", "Profil Redaksi", "/admin/redaksi", "users"), ("komentar", "Komentar", "/admin/komentar", "comment"),
         ("iklan", "Iklan & Banner", "/admin/iklan", "ad"), ("halaman", "Halaman Portal", "/admin/halaman", "news"),
         ("pengguna", "Pengguna", "/admin/pengguna", "users"), ("akun", "Akun Saya", "/admin/akun", "lock"),
@@ -53,7 +54,7 @@ pub fn render_admin_shell(state: &AppState, section: &str) -> String {
     }
     let content = match section {
         "berita" => render_admin_articles(state), "kategori" => render_admin_categories(state),
-        "video" => render_admin_videos(state), "redaksi" => render_admin_editorial(state),
+        "video" => render_admin_videos(state), "live" => render_admin_live(state), "redaksi" => render_admin_editorial(state),
         "komentar" => render_admin_comments(state), "iklan" => render_admin_ads(state),
         "akun" => render_admin_account(state), "pengaturan" => render_admin_settings(state),
         "pengguna" => render_admin_users(state), "halaman" => render_admin_pages(),
@@ -64,6 +65,7 @@ pub fn render_admin_shell(state: &AppState, section: &str) -> String {
             "berita" => "Tulis, perbarui, dan kelola berita portal Anda.",
             "kategori" => "Atur rubrik untuk mengorganisasi liputan redaksi.",
             "video" => "Kelola video liputan dan tayangan HAI Mr B.id.",
+            "live" => "Kelola jadwal siaran langsung YouTube, podcast, dan siaran ulang.",
             "redaksi" => "Kelola susunan tim dan biro redaksi.",
             "komentar" => "Tinjau tanggapan yang dikirimkan pembaca.",
             "iklan" => "Atur penempatan iklan dan banner portal.",
@@ -331,6 +333,112 @@ fn render_admin_videos(state: &AppState) -> String {
 <div class="desk-card" style="padding:16px;"><h3 style="margin:0 0 8px;">Daftar Video ({})</h3>{}</div>"#,
         state.db.videos.len(),
         rows
+    )
+}
+
+fn render_admin_live(state: &AppState) -> String {
+    let editing = state.admin_edit_live_id.and_then(|id| state.db.live_streams.iter().find(|s| s.id == id));
+    let (form_title, val_title, val_url, val_sched, val_status, val_desc, btn_label) = match editing {
+        Some(s) => (
+            "Edit Jadwal Live Streaming",
+            s.title.as_str(),
+            s.youtube_url.as_str(),
+            s.scheduled_at.as_str(),
+            s.status.as_str(),
+            s.description.as_str(),
+            "Perbarui Jadwal Live",
+        ),
+        None => (
+            "+ Buat Jadwal Live Streaming / Podcast",
+            "",
+            "",
+            "",
+            "scheduled",
+            "",
+            "Simpan Jadwal Live",
+        ),
+    };
+    let preview_id = extract_youtube_id(val_url);
+    let preview_thumb = youtube_thumbnail(&preview_id);
+    let preview_html = if !preview_thumb.is_empty() {
+        format!(r#"<div id="live-thumb-preview" style="margin-top:4px;"><img src="{}" alt="Cover YouTube" style="max-width:240px;border-radius:6px;border:1px solid #e2e8f0;"/></div>"#, esc(&preview_thumb))
+    } else {
+        r#"<div id="live-thumb-preview" style="font-size:11px;color:#64748b;">Cover thumbnail YouTube otomatis diambil saat link ditempel.</div>"#.to_string()
+    };
+    let cancel_btn = if editing.is_some() {
+        r#"<button type="button" class="btn-outline" data-action="live-cancel">Batal Edit</button>"#
+    } else {
+        ""
+    };
+
+    let mut rows = String::new();
+    for s in &state.db.live_streams {
+        let yt_id = if s.youtube_id.is_empty() { extract_youtube_id(&s.youtube_url) } else { s.youtube_id.clone() };
+        let thumb = if s.thumbnail.is_empty() { youtube_thumbnail(&yt_id) } else { s.thumbnail.clone() };
+        let thumb_img = if !thumb.is_empty() {
+            format!(r#"<img src="{}" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:4px;flex-shrink:0;"/>"#, esc(&thumb))
+        } else {
+            String::new()
+        };
+        let status_label = match s.status.as_str() {
+            "live" => "LIVE",
+            "replay" => "SIARAN ULANG",
+            "ended" => "SELESAI",
+            _ => "TERJADWAL",
+        };
+        let toggle_label = if s.status == "live" { "Akhiri" } else { "Set Live" };
+        let sched_str = if s.scheduled_at.is_empty() { "-".to_string() } else { s.scheduled_at.replace('T', " ") };
+        rows.push_str(&format!(
+            r#"<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #eef2f7;gap:12px;flex-wrap:wrap;">
+  <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
+    {thumb_img}
+    <div style="min-width:0;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span style="font-size:10px;font-weight:800;padding:2px 6px;border-radius:3px;background:#0f172a;color:#fff;">{status_label}</span><strong>{title}</strong></div>
+      <div style="font-size:11px;color:#64748b;margin-top:3px;">Jadwal: {sched} &bull; {url}</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-shrink:0;">
+    <button type="button" class="btn-outline" style="padding:5px 10px;font-size:11px;" data-admin-toggle-live="{id}">{toggle_label}</button>
+    <button type="button" class="btn-outline" style="padding:5px 10px;font-size:11px;" data-admin-edit-live="{id}">Edit</button>
+    <button type="button" class="btn-sm-red" data-admin-del-live="{id}">Hapus</button>
+  </div>
+</div>"#,
+            id = s.id,
+            title = esc(&s.title),
+            sched = esc(&sched_str),
+            url = esc(&s.youtube_url),
+        ));
+    }
+    if rows.is_empty() {
+        rows = r#"<p style="color:#64748b;font-size:13px;margin:8px 0 0;">Belum ada jadwal live streaming.</p>"#.to_string();
+    }
+
+    format!(
+        r#"
+<div class="desk-card" style="padding:18px;margin-bottom:16px;">
+  <h2 style="margin:0 0 10px;font-size:16px;color:#0f172a;">{form_title}</h2>
+  <form data-form="admin-live" style="display:grid;gap:10px;max-width:600px;">
+    <input type="text" id="live-title" class="form-input" required value="{val_title}" placeholder="Judul Acara / Podcast *" />
+    <input type="text" id="live-url" class="form-input" required value="{val_url}" placeholder="Link YouTube Live (cth: https://youtube.com/live/...) *" />
+    {preview_html}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div><label style="font-size:11px;font-weight:700;color:#475569;display:block;margin-bottom:4px;">Jadwal Mulai</label><input type="datetime-local" id="live-sched" class="form-input" value="{val_sched}" /></div>
+      <div><label style="font-size:11px;font-weight:700;color:#475569;display:block;margin-bottom:4px;">Status Siaran</label><select id="live-status" class="form-select"><option value="scheduled" {s_sched}>Terjadwal (Otomatis Live saat waktunya)</option><option value="live" {s_live}>Live Sekarang</option><option value="replay" {s_rep}>Siaran Ulang</option><option value="ended" {s_end}>Selesai</option></select></div>
+    </div>
+    <input type="text" id="live-desc" class="form-input" value="{val_desc}" placeholder="Deskripsi singkat acara (opsional)" />
+    <div style="display:flex;gap:8px;"><button type="submit" class="btn-primary">{btn_label}</button>{cancel_btn}</div>
+  </form>
+</div>
+<div class="desk-card" style="padding:16px;"><h3 style="margin:0 0 8px;">Daftar Jadwal Live Streaming ({count})</h3>{rows}</div>"#,
+        val_title = esc(val_title),
+        val_url = esc(val_url),
+        val_sched = esc(val_sched),
+        val_desc = esc(val_desc),
+        s_sched = if val_status == "scheduled" { "selected" } else { "" },
+        s_live = if val_status == "live" { "selected" } else { "" },
+        s_rep = if val_status == "replay" { "selected" } else { "" },
+        s_end = if val_status == "ended" { "selected" } else { "" },
+        count = state.db.live_streams.len(),
     )
 }
 

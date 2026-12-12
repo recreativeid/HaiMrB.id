@@ -1,5 +1,5 @@
-use crate::models::Article;
-use crate::store::{app_url, esc, format_date_short, format_views, resolve_asset, AppState};
+use crate::models::{Article, LiveStream};
+use crate::store::{app_url, esc, extract_youtube_id, format_date_short, format_views, now_local_iso, resolve_asset, youtube_thumbnail, AppState};
 use crate::ui::icons::icon;
 use crate::ui::layout::render_ad_slot;
 use crate::ui::profile::render_profile_video;
@@ -26,6 +26,68 @@ fn feature_card(art: &Article) -> String {
     format!(r#"<article class="media-card"><a class="category-cover" data-nav="/berita/{slug}" href="{href}"><img src="{image}" alt="{title}" loading="lazy" /></a><div class="media-card-body"><span class="eyebrow">{category}</span><h3><a data-nav="/berita/{slug}" href="{href}">{title}</a></h3><p>{excerpt}</p><div class="news-row-meta">{date}</div></div></article>"#,
         slug = esc(&art.slug), href = esc(&app_url(&format!("/berita/{}", art.slug))), image = esc(&resolve_asset(&art.thumbnail)),
         title = esc(&art.title), category = esc(&art.category_name), excerpt = esc(&art.excerpt), date = esc(&format_date_short(&art.published_at)))
+}
+
+fn render_live_stream_box(state: &AppState) -> String {
+    let now = now_local_iso();
+    let is_live_now = |s: &&LiveStream| {
+        s.status == "live" || (s.status == "scheduled" && !s.scheduled_at.is_empty() && s.scheduled_at <= now)
+    };
+    let chosen = state.db.live_streams.iter().find(is_live_now)
+        .or_else(|| state.db.live_streams.iter().find(|s| s.status == "scheduled"))
+        .or_else(|| state.db.live_streams.iter().find(|s| s.status == "replay"));
+
+    let body = match chosen {
+        Some(stream) => {
+            let yt_id = if stream.youtube_id.is_empty() { extract_youtube_id(&stream.youtube_url) } else { stream.youtube_id.clone() };
+            let thumb = if stream.thumbnail.is_empty() { youtube_thumbnail(&yt_id) } else { stream.thumbnail.clone() };
+            let live_active = is_live_now(&stream);
+            let is_replay = stream.status == "replay";
+            let (badge_cls, badge_txt) = if live_active {
+                ("live-badge-on", "● LIVE SEKARANG")
+            } else if is_replay {
+                ("live-badge-replay", "SIARAN ULANG")
+            } else {
+                ("live-badge-sched", "TERJADWAL")
+            };
+            let media = if (live_active || is_replay) && !yt_id.is_empty() {
+                format!(
+                    r#"<div class="live-player-wrap"><iframe src="https://www.youtube.com/embed/{id}?rel=0" title="{title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>"#,
+                    id = esc(&yt_id), title = esc(&stream.title)
+                )
+            } else if !thumb.is_empty() {
+                format!(
+                    r#"<div class="live-thumb-wrap"><img src="{thumb}" alt="{title}" loading="lazy"/><div class="live-thumb-overlay"><span class="live-play-pill">{play} Nantikan Siaran</span></div></div>"#,
+                    thumb = esc(&thumb), title = esc(&stream.title), play = icon("video")
+                )
+            } else {
+                String::new()
+            };
+            let sched_info = if !stream.scheduled_at.is_empty() {
+                format!(r#"<span class="live-sched-time">Jadwal: {}</span>"#, esc(&stream.scheduled_at.replace('T', " ")))
+            } else {
+                String::new()
+            };
+            let desc_html = if !stream.description.is_empty() {
+                format!(r#"<p class="live-desc">{}</p>"#, esc(&stream.description))
+            } else {
+                String::new()
+            };
+            format!(
+                r#"{media}<div class="live-meta-bar"><div class="live-meta-top"><span class="live-badge {badge_cls}">{badge_txt}</span>{sched_info}</div><h3 class="live-title">{title}</h3>{desc_html}</div>"#,
+                title = esc(&stream.title)
+            )
+        }
+        None => format!(
+            r#"<div class="live-empty-box"><div class="live-empty-icon">{vid}</div><div><span class="live-badge live-badge-off">OFFLINE</span><h3>Layar Live Streaming &amp; Podcast</h3><p>Belum ada jadwal siaran langsung yang ditautkan saat ini. Nantikan podcast dan liputan langsung HAI Mr B.id.</p></div></div>"#,
+            vid = icon("video")
+        ),
+    };
+
+    format!(
+        r#"<section class="desk-card home-live-box" aria-label="Live Streaming dan Podcast"><div class="section-head"><h2 class="section-title"><span class="bar"></span>Live Streaming &amp; Podcast</h2><a class="section-more" data-nav="/kategori/berita-video" href="{vid_url}">Kanal Video →</a></div>{body}</section>"#,
+        vid_url = esc(&app_url("/kategori/berita-video"))
+    )
 }
 
 pub fn render_home(state: &AppState) -> String {
@@ -88,7 +150,10 @@ pub fn render_home(state: &AppState) -> String {
     format!(r#"
 <div class="container main-wrap home-page">
   <section class="newsroom-hero-2col" aria-label="Berita utama">
-    <article class="jp-hero-card"><a class="jp-hero-link" data-nav="/berita/{slug}" href="{href}"><img src="{image}" alt="{title}" fetchpriority="high"/><div class="jp-hero-grad"></div><div class="jp-hero-content"><span class="badge-red">{category}</span><h1 class="jp-hero-title">{title}</h1><p class="jp-hero-excerpt">{excerpt}</p><div class="jp-hero-meta">{date} <span>•</span> {read_time}</div></div></a><div class="jp-hero-dots">{dots}</div><button type="button" class="hero-arrow hero-prev" data-action="hero-prev" aria-label="Headline sebelumnya">‹</button><button type="button" class="hero-arrow hero-next" data-action="hero-next" aria-label="Headline selanjutnya">›</button></article>
+    <div class="hero-main-col" style="display:flex;flex-direction:column;gap:18px;min-width:0;">
+      <article class="jp-hero-card"><a class="jp-hero-link" data-nav="/berita/{slug}" href="{href}"><img src="{image}" alt="{title}" fetchpriority="high"/><div class="jp-hero-grad"></div><div class="jp-hero-content"><span class="badge-red">{category}</span><h1 class="jp-hero-title">{title}</h1><p class="jp-hero-excerpt">{excerpt}</p><div class="jp-hero-meta">{date} <span>•</span> {read_time}</div></div></a><div class="jp-hero-dots">{dots}</div><button type="button" class="hero-arrow hero-prev" data-action="hero-prev" aria-label="Headline sebelumnya">‹</button><button type="button" class="hero-arrow hero-next" data-action="hero-next" aria-label="Headline selanjutnya">›</button></article>
+      {live_box}
+    </div>
     <aside class="home-side-rail" style="display:flex;flex-direction:column;gap:18px;">{profile_video}<section class="home-popular">{popular_heading}<div class="popular-news-list">{popular_rows}</div></section></aside>
   </section>
   <section class="home-latest">{latest_heading}<div class="chip-row">{filters}</div><div class="latest-news-grid">{latest_rows}</div><div class="news-more"><a class="btn-outline" data-nav="/kategori/berita-baru" href="{latest_url}">Lihat Semua Berita Terbaru →</a></div></section>
@@ -98,6 +163,7 @@ pub fn render_home(state: &AppState) -> String {
   <div class="home-category-grid">{category_blocks}</div>{bottom_ad}
 </div>"#,
         profile_video = render_profile_video(state),
+        live_box = render_live_stream_box(state),
         slug = esc(&lead.slug), href = esc(&app_url(&format!("/berita/{}", lead.slug))), image = esc(&resolve_asset(&lead.thumbnail)),
         title = esc(&lead.title), category = esc(&lead.category_name), excerpt = esc(&lead.excerpt), date = esc(&format_date_short(&lead.published_at)), read_time = esc(&lead.read_time),
         popular_heading = heading("Terpopuler", "/kategori/berita-populer"), latest_heading = heading("Berita Terbaru", "/kategori/berita-baru"),

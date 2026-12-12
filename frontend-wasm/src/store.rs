@@ -42,6 +42,7 @@ pub struct AppState {
     pub admin_edit_article_id: Option<u64>,
     pub admin_edit_category_id: Option<u64>,
     pub admin_edit_video_id: Option<u64>,
+    pub admin_edit_live_id: Option<u64>,
     pub admin_edit_editorial_id: Option<u64>,
     pub admin_edit_ad_id: Option<u64>,
     pub admin_error: String,
@@ -74,6 +75,7 @@ impl AppState {
             admin_edit_article_id: None,
             admin_edit_category_id: None,
             admin_edit_video_id: None,
+            admin_edit_live_id: None,
             admin_edit_editorial_id: None,
             admin_edit_ad_id: None,
             admin_error: String::new(),
@@ -651,6 +653,31 @@ pub fn next_editorial_id(db: &mut SeedDatabase) -> u64 {
 pub fn next_ad_id(db: &mut SeedDatabase) -> u64 {
     db.next_ids.ads += 1;
     db.next_ids.ads
+}
+
+pub fn next_live_id(db: &mut SeedDatabase) -> u64 {
+    db.next_ids.live_streams += 1;
+    db.next_ids.live_streams
+}
+
+pub fn youtube_thumbnail(yt_id: &str) -> String {
+    if yt_id.is_empty() {
+        String::new()
+    } else {
+        format!("https://img.youtube.com/vi/{yt_id}/hqdefault.jpg")
+    }
+}
+
+pub fn now_local_iso() -> String {
+    let d = js_sys::Date::new_0();
+    format!(
+        "{:04}-{:02}-{:02}T{:02}:{:02}",
+        d.get_full_year(),
+        d.get_month() + 1,
+        d.get_date(),
+        d.get_hours(),
+        d.get_minutes()
+    )
 }
 
 pub fn unused_user_check(_u: &AdminUser) {}

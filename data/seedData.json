@@ -6,7 +6,8 @@
     "comments": 1,
     "editorial_team": 22,
     "users": 4,
-    "videos": 5
+    "videos": 5,
+    "live_streams": 1
   },
   "users": [
     {
@@ -726,6 +727,7 @@
       "updated_at": "2026-12-03T10:00:00+07:00"
     }
   ],
+  "live_streams": [],
   "videos": [
     {
       "id": 1,
